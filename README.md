@@ -1,20 +1,54 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# BYAPARSUTRA
 
-# Run and deploy your AI Studio app
+### व्यापार व्यवस्थापन प्रणाली
 
-This contains everything you need to run your app locally.
+**Smart Business Management for Nepali Businesses**
 
-View your app in AI Studio: https://ai.studio/apps/935528f8-7063-4f3f-a30b-35af2ff1dd6c
+Manage your business from one place with simple, reliable tools for
+billing, sales, purchases, inventory, customers, suppliers, and
+accounting.
 
-## Run Locally
+\[Get Started\] · \[Explore Features\]
 
-**Prerequisites:**  Node.js
+------------------------------------------------------------------------
 
+## Everything Your Business Needs
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### Billing & POS
+
+Create professional sales bills, estimates, and delivery challans. Find
+products by barcode or product number, record cash, bank, and QR
+payments, and share bills through WhatsApp.
+
+### Inventory Management
+
+Track real-time stock, product details, serial numbers, warranties, and
+stock across multiple warehouses. Get alerts when products run low.
+
+### Sales & Purchases
+
+Manage daily sales, purchase entries, returns, and customer transactions
+with clear records.
+
+### Accounting & Reports
+
+Maintain customer and supplier ledgers, track income and expenses, and
+review cash flow, profit, and business performance.
+
+### Built for Nepal
+
+Use Nepali currency (रु), Nepal-focused business settings, and PAN
+billing support. Keep your business records organized.
+
+### Work with Confidence
+
+Use a practical POS workflow, manage staff access, and protect your
+business data with backup and recovery options.
+
+------------------------------------------------------------------------
+
+## One Platform. Better Business Control.
+
+Spend less time managing paperwork and more time growing your business.
+
+**BYAPARSUTRA --- व्यापारलाई बनाउनुहोस् अझ सजिलो, व्यवस्थित र स्मार्ट।**
