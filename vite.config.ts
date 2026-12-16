@@ -3,6 +3,11 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {
+  buildSitemapXml,
+  isXmlRoutePathname,
+  resolveRequestOrigin,
+} from './sitemap-builder';
 
 export default defineConfig(() => {
   return {
@@ -39,6 +44,9 @@ export default defineConfig(() => {
             'support.html',
             'support.css',
             'support.js',
+            'sitemap.xml',
+            'xml',
+            'robots.txt',
           ];
           for (const fileName of rootFiles) {
             const srcFile = path.resolve(__dirname, fileName);
@@ -52,9 +60,21 @@ export default defineConfig(() => {
       {
         name: 'clean-static-page-routes',
         configureServer(server) {
-          server.middlewares.use((req, _res, next) => {
+          server.middlewares.use((req, res, next) => {
             const url = req.url || '';
             const [pathname, search] = url.split('?');
+            if (isXmlRoutePathname(pathname)) {
+              const origin = resolveRequestOrigin(
+                req.headers as Record<string, string | string[] | undefined>,
+                process.env.APP_URL
+              );
+              const xml = buildSitemapXml(origin);
+              res.statusCode = 200;
+              res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+              res.setHeader('X-Content-Type-Options', 'nosniff');
+              res.end(xml);
+              return;
+            }
             const suffix = search ? `?${search}` : '';
             if (pathname === '/support' || pathname === '/support/') {
               req.url = `/support.html${suffix}`;
@@ -65,9 +85,21 @@ export default defineConfig(() => {
           });
         },
         configurePreviewServer(server) {
-          server.middlewares.use((req, _res, next) => {
+          server.middlewares.use((req, res, next) => {
             const url = req.url || '';
             const [pathname, search] = url.split('?');
+            if (isXmlRoutePathname(pathname)) {
+              const origin = resolveRequestOrigin(
+                req.headers as Record<string, string | string[] | undefined>,
+                process.env.APP_URL
+              );
+              const xml = buildSitemapXml(origin);
+              res.statusCode = 200;
+              res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+              res.setHeader('X-Content-Type-Options', 'nosniff');
+              res.end(xml);
+              return;
+            }
             const suffix = search ? `?${search}` : '';
             if (pathname === '/support' || pathname === '/support/') {
               req.url = `/support.html${suffix}`;
