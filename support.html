@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support Center — BYAPARSUTRA (व्यापारसूत्र) Business Management ERP</title>
+    <meta
+      name="description"
+      content="BYAPARSUTRA (व्यापारसूत्र) Help Center & FAQ Assistant. Browse guides for POS billing, inventory, barcodes, warranty, udhaar credit, staff permissions, and support."
+    />
+    <meta property="og:title" content="Support Center — BYAPARSUTRA (व्यापारसूत्र)" />
+    <meta
+      property="og:description"
+      content="Searchable bilingual help center, step-by-step guides, and FAQ assistant for BYAPARSUTRA."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./support.css" />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('byaparsutra_theme');
+          if (savedTheme === 'dark' || savedTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+          } else if (
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+          ) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip_link">Skip to main content</a>
+
+    <!-- Sticky Responsive Navigation Bar -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand-lockup" aria-label="BYAPARSUTRA Home">
+          <img
+            src="./assets/logo.svg"
+            alt="BYAPARSUTRA logo"
+            class="brand-logo"
+            width="34"
+            height="34"
+          />
+          <span class="brand-text">
+            <span class="brand-en">BYAPARSUTRA</span>
+            <span class="brand-sep" aria-hidden="true">·</span>
+            <span class="brand-ne">व्यापारसूत्र</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="./index.html" class="nav-link" data-i18n="nav_home">Home</a>
+          <a href="./index.html#features" class="nav-link" data-i18n="nav_features">Features</a>
+          <a href="./pricing.html" class="nav-link" data-i18n="nav_pricing">Pricing</a>
+          <a href="#support-hero" class="nav-link is-active" aria-current="page" data-i18n="nav_support">Support</a>
+          <a href="./index.html#about" class="nav-link" data-i18n="nav_about">About Us</a>
+          <a href="./index.html#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="lang-toggle"
+            class="utility-btn lang-btn"
+            aria-label="Switch language to Nepali"
+            data-testid="lang-toggle"
+          >
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="lang-toggle-label">नेपाली</span>
+          </button>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            class="utility-btn icon-only-btn"
+            aria-label="Switch to dark theme"
+            aria-pressed="false"
+            data-testid="theme-toggle"
+          >
+            <svg class="icon-sm icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-sm icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+
+          <a
+            href="https://app.byaparsutra.cv"
+            class="btn btn-primary header-login-btn"
+            data-login-link
+            data-i18n="nav_login"
+          >
+            Login
+          </a>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="hamburger-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg class="icon-md icon-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg class="icon-md icon-menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <div class="container mobile-drawer-inner">
+          <nav class="mobile-nav" aria-label="Mobile navigation">
+            <a href="./index.html" class="mobile-nav-link" data-i18n="nav_home">Home</a>
+            <a href="./index.html#features" class="mobile-nav-link" data-i18n="nav_features">Features</a>
+            <a href="./pricing.html" class="mobile-nav-link" data-i18n="nav_pricing">Pricing</a>
+            <a href="#support-hero" class="mobile-nav-link" data-i18n="nav_support">Support</a>
+            <a href="./index.html#about" class="mobile-nav-link" data-i18n="nav_about">About Us</a>
+            <a href="./index.html#contact" class="mobile-nav-link" data-i18n="nav_contact">Contact</a>
+          </nav>
+          <div class="mobile-drawer-controls">
+            <button type="button" id="mobile-lang-toggle" class="btn btn-secondary btn-full">
+              <span id="mobile-lang-label">नेपाली भाषामा हेर्नुहोस्</span>
+            </button>
+            <a
+              href="https://app.byaparsutra.cv"
+              class="btn btn-primary btn-full"
+              data-login-link
+              data-i18n="nav_login"
+            >
+              Login
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 1. SUPPORT HERO & SEARCH -->
+      <section class="support-hero" id="support-hero">
+        <div class="container support-hero-inner">
+          <p class="hero-kicker" data-i18n="sup_kicker">BYAPARSUTRA Support Center · व्यापारसूत्र सहयोग केन्द्र</p>
+          <h1 class="support-hero-title" data-i18n="sup_title">How can we help you?</h1>
+          <p class="support-hero-alt" data-i18n="sup_title_alt">हामी तपाईंलाई कसरी सहयोग गर्न सक्छौँ?</p>
+          <p class="support-hero-sub" data-i18n="sup_subtitle">
+            Search verified step-by-step guides, POS billing instructions, stock workflows, and bilingual answers—or open the FAQ Support Assistant anytime.
+          </p>
+
+          <div class="hero-search-shell">
+            <form class="hero-search-form" id="hero-search-form" role="search">
+              <label class="sr-only" for="hero-search-input" data-i18n="sup_search_label">Search BYAPARSUTRA help articles</label>
+              <span class="search-icon-wrap" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+              </span>
+              <input
+                type="search"
+                id="hero-search-input"
+                class="hero-search-input"
+                autocomplete="off"
+                data-i18n-placeholder="sup_search_ph"
+                placeholder="Search e.g. invoice, barcode, udhaar, password, उधारो..."
+              />
+              <button
+                type="button"
+                id="hero-search-clear"
+                class="hero-search-clear"
+                aria-label="Clear search"
+                hidden
+              >
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+              <button type="submit" class="btn btn-primary hero-search-submit" data-i18n="sup_search_btn">
+                Search
+              </button>
+            </form>
+
+            <!-- Live Search Results Drawer -->
+            <div class="hero-search-results" id="hero-search-results" hidden aria-live="polite"></div>
+
+            <!-- Suggested Popular Questions -->
+            <div class="suggested-row" aria-label="Popular help questions">
+              <span class="suggested-label" data-i18n="sup_popular_lbl">Popular questions:</span>
+              <div class="suggested-actions" id="hero-suggested-questions"></div>
+            </div>
+          </div>
+
+          <div class="hero-quick-meta">
+            <span class="tabular-nums" id="kb-article-summary">54 Verified Guides &amp; FAQs</span>
+            <span aria-hidden="true">·</span>
+            <span data-i18n="sup_meta_bilingual">English &amp; नेपाली</span>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="text-link inline-link-btn" id="hero-open-chatbot" data-i18n="sup_open_bot_link">
+              Open Support Assistant
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. HELP CATEGORIES (10 CATEGORIES) -->
+      <section class="section categories-section" id="help-categories" aria-labelledby="cat-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="section-kicker" data-i18n="cat_kicker">Browse by Topic</p>
+              <h2 class="section-title" id="cat-heading" data-i18n="cat_title">Help Categories</h2>
+              <p class="section-subtitle" data-i18n="cat_subtitle">
+                Select any module below to jump straight to its verified articles and procedures.
+              </p>
+            </div>
+          </div>
+
+          <div class="categories-grid" id="categories-grid"></div>
+        </div>
+      </section>
+
+      <!-- 3. POPULAR STEP-BY-STEP GUIDES (8 GUIDES) -->
+      <section class="section guides-section" id="popular-guides" aria-labelledby="guides-heading">
+        <div class="container">
+          <div class="section-header-center">
+            <p class="section-kicker" data-i18n="guides_kicker">Step-by-Step Walkthroughs</p>
+            <h2 class="section-title" id="guides-heading" data-i18n="guides_title">Popular Guides</h2>
+            <p class="section-subtitle" data-i18n="guides_subtitle">
+              Practical counter, stock, barcode, credit, and reporting procedures. Expand any card to follow every step.
+            </p>
+          </div>
+
+          <div class="guides-grid" id="guides-grid"></div>
+        </div>
+      </section>
+
+      <!-- 4. SEARCHABLE FAQ KNOWLEDGE BASE (SHARED DATASET) -->
+      <section class="section faq-kb-section" id="faq-knowledge-base" aria-labelledby="faq-kb-heading">
+        <div class="container">
+          <div class="section-header-center">
+            <p class="section-kicker" data-i18n="faq_kicker">Knowledge Base</p>
+            <h2 class="section-title" id="faq-kb-heading" data-i18n="faq_title">Frequently Asked Questions</h2>
+            <p class="section-subtitle" data-i18n="faq_subtitle">
+              Powered by the same verified bilingual dataset as our Support Assistant—filter by category or search keywords in English or नेपाली.
+            </p>
+          </div>
+
+          <div class="faq-toolbar">
+            <div class="faq-filter-search">
+              <label class="sr-only" for="faq-filter-input" data-i18n="faq_filter_ph">Filter FAQs by keyword</label>
+              <svg class="icon-sm faq-filter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="search"
+                id="faq-filter-input"
+                class="faq-filter-input"
+                autocomplete="off"
+                data-i18n-placeholder="faq_filter_ph"
+                placeholder="Filter FAQs by keyword in English or नेपाली..."
+              />
+            </div>
+            <p class="faq-count-note tabular-nums" id="faq-count-note" aria-live="polite"></p>
+          </div>
+
+          <div class="faq-category-tabs" id="faq-category-tabs" role="tablist" aria-label="FAQ categories"></div>
+
+          <div class="faq-accordion-list" id="faq-accordion-list"></div>
+        </div>
+      </section>
+
+      <!-- 5. CONTACT SUPPORT -->
+      <section class="section contact-support-section" id="contact-support" aria-labelledby="cs-heading">
+        <div class="container">
+          <div class="section-header-center">
+            <p class="section-kicker" data-i18n="cs_kicker">Direct Channels</p>
+            <h2 class="section-title" id="cs-heading" data-i18n="cs_title">Contact Support</h2>
+            <p class="section-subtitle" data-i18n="cs_subtitle">
+              Need onboarding help, account guidance, or seller assistance? Reach out through our configured channels below.
+            </p>
+          </div>
+
+          <div class="contact-cards-grid" id="contact-cards-grid"></div>
+        </div>
+      </section>
+
+      <!-- 6. SUPPORT TICKET DEMO FORM -->
+      <section class="section ticket-section" id="support-ticket" aria-labelledby="ticket-heading">
+        <div class="container ticket-grid">
+          <div class="ticket-info">
+            <p class="section-kicker" data-i18n="tk_kicker">Frontend Demo Form</p>
+            <h2 class="section-title" id="ticket-heading" data-i18n="tk_title">Draft a Support Ticket</h2>
+            <p class="ticket-desc" data-i18n="tk_desc">
+              Test validating an issue report locally before emailing or contacting support directly. No ticket data is stored or sent to a backend server on this static page.
+            </p>
+            <div class="ticket-notice-box">
+              <strong data-i18n="tk_notice_title">Demo Preview Notice</strong>
+              <p data-i18n="tk_notice_body">
+                Live ticket tracking requires the future BYAPARSUTRA support backend. For immediate assistance today, please use Email Support or Contact Seller above.
+              </p>
+              <a href="#contact-support" class="text-link" data-i18n="tk_alt_link">View Contact Support Channels</a>
+            </div>
+          </div>
+
+          <form class="ticket-form" id="support-ticket-form" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="ticket-name" data-i18n="tk_lbl_name">Customer Name</label>
+                <input
+                  type="text"
+                  id="ticket-name"
+                  name="name"
+                  required
+                  data-i18n-placeholder="tk_ph_name"
+                  placeholder="e.g. Sita Adhikari"
+                />
+                <span class="field-error" id="ticket-error-name" aria-live="polite"></span>
+              </div>
+              <div class="form-field">
+                <label for="ticket-email" data-i18n="tk_lbl_email">Email Address</label>
+                <input
+                  type="email"
+                  id="ticket-email"
+                  name="email"
+                  required
+                  data-i18n-placeholder="tk_ph_email"
+                  placeholder="name@business.com"
+                />
+                <span class="field-error" id="ticket-error-email" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="ticket-subject" data-i18n="tk_lbl_subject">Subject</label>
+                <input
+                  type="text"
+                  id="ticket-subject"
+                  name="subject"
+                  required
+                  data-i18n-placeholder="tk_ph_subject"
+                  placeholder="Brief summary of the issue"
+                />
+                <span class="field-error" id="ticket-error-subject" aria-live="polite"></span>
+              </div>
+              <div class="form-field">
+                <label for="ticket-category" data-i18n="tk_lbl_category">Issue Category</label>
+                <select id="ticket-category" name="category" class="form-select"></select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="ticket-description" data-i18n="tk_lbl_desc">Problem Description</label>
+              <textarea
+                id="ticket-description"
+                name="description"
+                rows="4"
+                required
+                data-i18n-placeholder="tk_ph_desc"
+                placeholder="Describe what happened, steps taken, and any message shown..."
+              ></textarea>
+              <span class="field-error" id="ticket-error-description" aria-live="polite"></span>
+            </div>
+
+            <div class="form-actions">
+              <p class="form-note" data-i18n="tk_form_note">
+                Frontend validation preview only — no ticket is saved or transmitted.
+              </p>
+              <button type="submit" class="btn btn-primary" data-i18n="tk_submit">
+                Submit Ticket (Demo)
+              </button>
+            </div>
+
+            <div class="form-feedback" id="ticket-feedback" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 7. FINAL CTA BANNER -->
+      <section class="cta-section" aria-labelledby="sup-cta-heading">
+        <div class="container">
+          <div class="cta-box">
+            <p class="cta-kicker" data-i18n="cta_kicker">BYAPARSUTRA ERP · व्यापारसूत्र</p>
+            <h2 class="cta-title" id="sup-cta-heading" data-i18n="cta_title">
+              Ready to manage your business counter?
+            </h2>
+            <p class="cta-subtitle" data-i18n="cta_subtitle">
+              Log in to your BYAPARSUTRA workspace or review plans and capabilities.
+            </p>
+            <div class="cta-actions support-cta-actions">
+              <a
+                href="https://app.byaparsutra.cv"
+                class="btn btn-white btn-lg"
+                data-login-link
+                data-i18n="cta_button"
+              >
+                Login to BYAPARSUTRA
+              </a>
+              <a
+                href="./pricing.html"
+                class="btn btn-ghost-light btn-lg"
+                data-i18n="cta_view_pricing"
+              >
+                View Pricing Plans
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand-col">
+          <a href="./index.html" class="brand-lockup footer-brand">
+            <img src="./assets/logo.svg" alt="BYAPARSUTRA logo" class="brand-logo" width="30" height="30" />
+            <span class="brand-text">
+              <span class="brand-en">BYAPARSUTRA</span>
+              <span class="brand-sep" aria-hidden="true">·</span>
+              <span class="brand-ne">व्यापारसूत्र</span>
+            </span>
+          </a>
+          <p class="footer-desc" data-i18n="footer_desc">
+            व्यापार व्यवस्थापन प्रणाली — Modern, organized ERP software for sales, inventory, billing, and credit management in Nepal.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_quick">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="./index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="./pricing.html" data-i18n="nav_pricing">Pricing</a></li>
+            <li><a href="#support-hero" data-i18n="nav_support">Support</a></li>
+            <li><a href="https://app.byaparsutra.cv" data-login-link data-i18n="nav_login">Login</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_help_topics">Support Sections</h3>
+          <ul class="footer-links">
+            <li><a href="#help-categories" data-i18n="cat_title">Help Categories</a></li>
+            <li><a href="#popular-guides" data-i18n="guides_title">Popular Guides</a></li>
+            <li><a href="#faq-knowledge-base" data-i18n="faq_title">Frequently Asked Questions</a></li>
+            <li><a href="#support-ticket" data-i18n="tk_title">Draft a Support Ticket</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_contact">Contact</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:contact@byaparsutra.qzz.io" data-contact-email>contact@byaparsutra.qzz.io</a></li>
+            <li><a href="tel:+9779707488977" class="tabular-nums" data-contact-phone>+977-9707488977</a></li>
+            <li><span data-contact-address>Lekebeshi-4, Surkhet, Nepal</span></li>
+            <li class="footer-login-item">
+              <a href="https://app.byaparsutra.cv" class="footer-login-link" data-login-link data-i18n="cta_button">
+                Login to BYAPARSUTRA
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p class="copyright">
+          © <span id="copyright-year">2026</span> BYAPARSUTRA (<span data-i18n="brand_ne_name">व्यापारसूत्र</span>).
+          <span data-i18n="footer_rights">All rights reserved.</span>
+        </p>
+        <p class="footer-tagline" data-i18n="footer_tagline">व्यापार व्यवस्थापन प्रणाली</p>
+      </div>
+    </footer>
+
+    <!-- Back-to-top button (offset cleanly above chatbot launcher) -->
+    <button
+      type="button"
+      id="back-to-top"
+      class="back-to-top support-back-to-top"
+      aria-label="Back to top"
+      hidden
+    >
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m18 15-6-6-6 6"></path>
+      </svg>
+    </button>
+
+    <!-- FLOATING BYAPARSUTRA SUPPORT ASSISTANT CHATBOT -->
+    <div class="chatbot-root" id="chatbot-root">
+      <section
+        class="chatbot-panel"
+        id="chatbot-panel"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="chatbot-title"
+        hidden
+      >
+        <header class="chatbot-header">
+          <div class="chatbot-brand">
+            <img src="./assets/logo.svg" alt="BYAPARSUTRA logo" class="chatbot-logo" width="32" height="32" />
+            <div class="chatbot-brand-copy">
+              <h2 class="chatbot-title" id="chatbot-title" data-i18n="bot_name">BYAPARSUTRA Support Assistant</h2>
+              <p class="chatbot-subtitle" data-i18n="bot_subtitle">Your Business Help Companion</p>
+            </div>
+          </div>
+          <div class="chatbot-header-actions">
+            <button
+              type="button"
+              id="chatbot-clear"
+              class="chatbot-icon-btn"
+              data-i18n-aria="bot_clear_aria"
+              data-i18n-title="bot_clear"
+              aria-label="Clear conversation"
+              title="Clear conversation"
+            >
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6h18"></path>
+                <path d="M8 6V4h8v2"></path>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="chatbot-close"
+              class="chatbot-icon-btn"
+              data-i18n-aria="bot_close_aria"
+              aria-label="Close Support Assistant"
+            >
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="chatbot-shortcuts" id="chatbot-shortcuts" aria-label="FAQ category shortcuts"></div>
+
+        <div class="chatbot-messages" id="chatbot-messages" role="log" aria-live="polite"></div>
+
+        <div class="chatbot-suggestions" id="chatbot-suggestions"></div>
+
+        <form class="chatbot-input-row" id="chatbot-form">
+          <label class="sr-only" for="chatbot-input" data-i18n="bot_input_label">Ask a help question</label>
+          <input
+            type="text"
+            id="chatbot-input"
+            class="chatbot-input"
+            autocomplete="off"
+            data-i18n-placeholder="bot_input_ph"
+            placeholder="Ask in English or नेपाली..."
+          />
+          <button
+            type="submit"
+            id="chatbot-send"
+            class="btn btn-primary chatbot-send-btn"
+            data-i18n-aria="bot_send_aria"
+            aria-label="Send message"
+          >
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <button
+        type="button"
+        id="chatbot-launcher"
+        class="chatbot-launcher"
+        aria-expanded="false"
+        aria-controls="chatbot-panel"
+        aria-label="Open BYAPARSUTRA Support Assistant"
+      >
+        <svg class="icon-md chatbot-launcher-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="chatbot-launcher-label" data-i18n="bot_launcher">Help Assistant</span>
+      </button>
+    </div>
+
+    <script src="./support.js" defer></script>
+  </body>
+</html>

@@ -7,7 +7,7 @@
    1. CONFIGURATION (Edit these values before deploying)
    ========================================================================== */
 
-const ERP_LOGIN_URL = "http://localhost:3001/login";
+const ERP_LOGIN_URL = "https://app.byaparsutra.cv";
 
 const CONTACT_CONFIG = {
   email: "contact@byaparsutra.qzz.io",
@@ -28,6 +28,8 @@ const TRANSLATIONS = {
     brand_ne_name: "व्यापारसूत्र",
     nav_home: "Home",
     nav_features: "Features",
+    nav_pricing: "Pricing",
+    nav_support: "Support",
     nav_solutions: "Solutions",
     nav_about: "About Us",
     nav_contact: "Contact",
@@ -493,6 +495,8 @@ const TRANSLATIONS = {
     brand_ne_name: "व्यापारसूत्र",
     nav_home: "गृहपृष्ठ",
     nav_features: "सुविधाहरू",
+    nav_pricing: "मूल्य योजना",
+    nav_support: "सहयोग",
     nav_solutions: "समाधानहरू",
     nav_about: "हाम्रो बारेमा",
     nav_contact: "सम्पर्क",

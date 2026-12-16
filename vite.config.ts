@@ -30,11 +30,52 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(rootAssets)) {
             fs.cpSync(rootAssets, distRootAssets, {recursive: true, force: true});
           }
-          const rootScript = path.resolve(__dirname, 'script.js');
-          const distScript = path.resolve(distDir, 'script.js');
-          if (fs.existsSync(distDir) && fs.existsSync(rootScript)) {
-            fs.copyFileSync(rootScript, distScript);
+          const rootFiles = [
+            'script.js',
+            'style.css',
+            'pricing.html',
+            'pricing.css',
+            'pricing.js',
+            'support.html',
+            'support.css',
+            'support.js',
+          ];
+          for (const fileName of rootFiles) {
+            const srcFile = path.resolve(__dirname, fileName);
+            const distFile = path.resolve(distDir, fileName);
+            if (fs.existsSync(distDir) && fs.existsSync(srcFile)) {
+              fs.copyFileSync(srcFile, distFile);
+            }
           }
+        },
+      },
+      {
+        name: 'clean-static-page-routes',
+        configureServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            const url = req.url || '';
+            const [pathname, search] = url.split('?');
+            const suffix = search ? `?${search}` : '';
+            if (pathname === '/support' || pathname === '/support/') {
+              req.url = `/support.html${suffix}`;
+            } else if (pathname === '/pricing' || pathname === '/pricing/') {
+              req.url = `/pricing.html${suffix}`;
+            }
+            next();
+          });
+        },
+        configurePreviewServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            const url = req.url || '';
+            const [pathname, search] = url.split('?');
+            const suffix = search ? `?${search}` : '';
+            if (pathname === '/support' || pathname === '/support/') {
+              req.url = `/support.html${suffix}`;
+            } else if (pathname === '/pricing' || pathname === '/pricing/') {
+              req.url = `/pricing.html${suffix}`;
+            }
+            next();
+          });
         },
       },
     ],

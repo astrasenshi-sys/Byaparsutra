@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing — BYAPARSUTRA (व्यापारसूत्र) Business Management ERP</title>
+    <meta
+      name="description"
+      content="Explore BYAPARSUTRA (व्यापारसूत्र) plans for Nepalese retail shops, wholesalers, and multi-branch distributors. Compare Starter, Business, and Enterprise capabilities."
+    />
+    <meta property="og:title" content="Pricing — BYAPARSUTRA (व्यापारसूत्र)" />
+    <meta
+      property="og:description"
+      content="Simple, transparent plans for Nepalese retail, wholesale, and multi-branch businesses."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./pricing.css" />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('byaparsutra_theme');
+          if (savedTheme === 'dark' || savedTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+          } else if (
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+          ) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip_link">Skip to main content</a>
+
+    <!-- Sticky Responsive Navigation Bar -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand-lockup" aria-label="BYAPARSUTRA Home">
+          <img
+            src="./assets/logo.svg"
+            alt="BYAPARSUTRA logo"
+            class="brand-logo"
+            width="34"
+            height="34"
+          />
+          <span class="brand-text">
+            <span class="brand-en">BYAPARSUTRA</span>
+            <span class="brand-sep" aria-hidden="true">·</span>
+            <span class="brand-ne">व्यापारसूत्र</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="./index.html" class="nav-link" data-i18n="nav_home">Home</a>
+          <a href="./index.html#features" class="nav-link" data-i18n="nav_features">Features</a>
+          <a href="#pricing-hero" class="nav-link is-active" aria-current="page" data-i18n="nav_pricing">Pricing</a>
+          <a href="./support.html" class="nav-link" data-i18n="nav_support">Support</a>
+          <a href="./index.html#about" class="nav-link" data-i18n="nav_about">About Us</a>
+          <a href="./index.html#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="lang-toggle"
+            class="utility-btn lang-btn"
+            aria-label="Switch language to Nepali"
+            data-testid="lang-toggle"
+          >
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="lang-toggle-label">नेपाली</span>
+          </button>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            class="utility-btn icon-only-btn"
+            aria-label="Switch to dark theme"
+            aria-pressed="false"
+            data-testid="theme-toggle"
+          >
+            <svg class="icon-sm icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-sm icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+
+          <a
+            href="https://app.byaparsutra.cv"
+            class="btn btn-primary header-login-btn"
+            data-login-link
+            data-i18n="nav_login"
+          >
+            Login
+          </a>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="hamburger-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg class="icon-md icon-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg class="icon-md icon-menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <div class="container mobile-drawer-inner">
+          <nav class="mobile-nav" aria-label="Mobile navigation">
+            <a href="./index.html" class="mobile-nav-link" data-i18n="nav_home">Home</a>
+            <a href="./index.html#features" class="mobile-nav-link" data-i18n="nav_features">Features</a>
+            <a href="#pricing-hero" class="mobile-nav-link" data-i18n="nav_pricing">Pricing</a>
+            <a href="./support.html" class="mobile-nav-link" data-i18n="nav_support">Support</a>
+            <a href="./index.html#about" class="mobile-nav-link" data-i18n="nav_about">About Us</a>
+            <a href="./index.html#contact" class="mobile-nav-link" data-i18n="nav_contact">Contact</a>
+          </nav>
+          <div class="mobile-drawer-controls">
+            <button type="button" id="mobile-lang-toggle" class="btn btn-secondary btn-full">
+              <span id="mobile-lang-label">नेपाली भाषामा हेर्नुहोस्</span>
+            </button>
+            <a
+              href="https://app.byaparsutra.cv"
+              class="btn btn-primary btn-full"
+              data-login-link
+              data-i18n="nav_login"
+            >
+              Login
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 1. PRICING HERO & BILLING CYCLE TOGGLE -->
+      <section class="pricing-hero" id="pricing-hero">
+        <div class="container pricing-hero-inner">
+          <p class="hero-kicker" data-i18n="pr_kicker">BYAPARSUTRA Plans · व्यापारसूत्र</p>
+          <h1 class="pricing-hero-title" data-i18n="pr_title">Simple, Transparent Pricing</h1>
+          <p class="pricing-hero-alt" data-i18n="pr_title_alt">तपाईंको व्यवसायका लागि सही योजना</p>
+          <p class="pricing-hero-sub" data-i18n="pr_subtitle">
+            Choose a plan shaped around your counter size, inventory tracking depth, and multi-branch team. Final commercial subscription rates are being confirmed—explore every tier below.
+          </p>
+
+          <div class="billing-toggle-wrap">
+            <div class="billing-segmented" role="radiogroup" aria-label="Billing cycle view">
+              <button
+                type="button"
+                role="radio"
+                aria-checked="true"
+                class="billing-opt is-active"
+                data-billing-cycle="monthly"
+                data-i18n="bill_monthly"
+              >
+                Monthly
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked="false"
+                class="billing-opt"
+                data-billing-cycle="yearly"
+                data-i18n="bill_yearly"
+              >
+                Yearly
+              </button>
+            </div>
+            <p class="billing-cycle-note" id="billing-cycle-note" data-i18n="bill_note_monthly">
+              Monthly billing view · Paid tier prices will be announced soon (no hidden charges).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PRICING PLANS GRID -->
+      <section class="plans-section" id="plans" aria-label="Subscription Plans">
+        <div class="container">
+          <div class="plans-grid">
+            <!-- STARTER -->
+            <article class="plan-card" data-plan="starter">
+              <div class="plan-head">
+                <span class="plan-tier" data-i18n="plan_starter_name">Starter</span>
+                <p class="plan-tagline" data-i18n="plan_starter_tag">For single-counter retail shops</p>
+              </div>
+
+              <div class="plan-price-row">
+                <strong class="plan-price" id="price-starter" data-i18n="price_free">FREE</strong>
+                <span class="plan-price-note" id="cycle-starter" data-i18n="starter_cycle_note">Core starter tier · Single shop</span>
+              </div>
+
+              <p class="plan-desc" data-i18n="plan_starter_desc">
+                Essential billing, stock control, and daily reports to digitize everyday shop counter workflows.
+              </p>
+
+              <a
+                href="https://app.byaparsutra.cv"
+                class="btn btn-secondary btn-full plan-cta"
+                data-login-link
+                data-i18n="cta_get_started"
+              >
+                Get Started
+              </a>
+
+              <div class="plan-features-wrap">
+                <p class="plan-features-heading" data-i18n="plan_inc_starter">Included in Starter</p>
+                <ul class="plan-features">
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="sf_1">Basic POS &amp; Billing</span>
+                  </li>
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="sf_2">Product &amp; Stock Management</span>
+                  </li>
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="sf_3">Basic Reports</span>
+                  </li>
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="sf_4">Single Shop</span>
+                  </li>
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="sf_5">Limited Staff Accounts</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- BUSINESS (MOST POPULAR) -->
+            <article class="plan-card plan-card-featured" data-plan="business">
+              <div class="plan-popular-bar">
+                <span data-i18n="most_popular">Most Popular</span>
+              </div>
+
+              <div class="plan-head">
+                <span class="plan-tier" data-i18n="plan_biz_name">Business</span>
+                <p class="plan-tagline" data-i18n="plan_biz_tag">For active electronics, retail &amp; wholesale traders</p>
+              </div>
+
+              <div class="plan-price-row">
+                <strong class="plan-price" id="price-business" data-i18n="price_tbd">Price TBD</strong>
+                <span class="plan-price-note" id="cycle-business" data-i18n="biz_cycle_monthly">Price Coming Soon · Monthly cycle</span>
+              </div>
+
+              <p class="plan-desc" data-i18n="plan_biz_desc">
+                Complete inventory, barcode, serial warranty, udhaar ledgers, and planned AI business insights for growing teams.
+              </p>
+
+              <button
+                type="button"
+                class="btn btn-primary btn-full plan-cta"
+                data-choose-plan="business"
+                data-i18n="cta_choose_plan"
+              >
+                Choose Plan
+              </button>
+
+              <div class="plan-features-wrap">
+                <p class="plan-features-heading" data-i18n="plan_inc_biz">Everything in Starter, plus</p>
+                <ul class="plan-features">
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="bf_1">Everything in Starter</span>
+                  </li>
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="bf_2">Advanced Inventory</span>
+                  </li>
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="bf_3">Barcode Management</span>
+                  </li>
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="bf_4">Warranty &amp; Serial Number Tracking</span>
+                  </li>
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="bf_5">Credit / Udhaar Management</span>
+                  </li>
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="bf_6">AI Business Assistant (Planned / Demo)</span>
+                  </li>
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="bf_7">Advanced Reports</span>
+                  </li>
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="bf_8">Multiple Staff Accounts</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- ENTERPRISE -->
+            <article class="plan-card" data-plan="enterprise">
+              <div class="plan-head">
+                <span class="plan-tier" data-i18n="plan_ent_name">Enterprise</span>
+                <p class="plan-tagline" data-i18n="plan_ent_tag">For multi-branch &amp; distributor networks</p>
+              </div>
+
+              <div class="plan-price-row">
+                <strong class="plan-price" id="price-enterprise" data-i18n="price_custom">Custom Pricing</strong>
+                <span class="plan-price-note" id="cycle-enterprise" data-i18n="ent_cycle_monthly">Tailored quote · Monthly billing option</span>
+              </div>
+
+              <p class="plan-desc" data-i18n="plan_ent_desc">
+                Designed for multi-location trading houses, depots, and businesses needing tailored controls and dedicated support.
+              </p>
+
+              <button
+                type="button"
+                class="btn btn-secondary btn-full plan-cta"
+                data-choose-plan="enterprise"
+                data-i18n="cta_contact_sales"
+              >
+                Contact Sales
+              </button>
+
+              <div class="plan-features-wrap">
+                <p class="plan-features-heading" data-i18n="plan_inc_ent">Everything in Business, plus</p>
+                <ul class="plan-features">
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="ef_1">Everything in Business</span>
+                  </li>
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="ef_2">Multiple Shops / Branches</span>
+                  </li>
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="ef_3">Advanced Permissions</span>
+                  </li>
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="ef_4">Custom Reports</span>
+                  </li>
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="ef_5">Priority Support</span>
+                  </li>
+                  <li>
+                    <svg class="icon-sm feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="ef_6">Custom Integrations</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. DETAILED FEATURE COMPARISON TABLE -->
+      <section class="section section-alt reveal" id="comparison">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker" data-i18n="cmp_kicker">Plan Comparison</p>
+            <h2 class="section-title" data-i18n="cmp_title">Compare features side by side</h2>
+            <p class="section-subtitle" data-i18n="cmp_subtitle">
+              Inspect exact capabilities across Starter, Business, and Enterprise before reaching out for onboarding.
+            </p>
+          </div>
+
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="cmp_col_feat">Capability</th>
+                  <th scope="col">
+                    <span data-i18n="plan_starter_name">Starter</span>
+                    <span class="cmp-th-sub" data-i18n="price_free">FREE</span>
+                  </th>
+                  <th scope="col" class="cmp-col-featured">
+                    <span data-i18n="plan_biz_name">Business</span>
+                    <span class="cmp-th-sub" data-i18n="price_tbd">Price TBD</span>
+                  </th>
+                  <th scope="col">
+                    <span data-i18n="plan_ent_name">Enterprise</span>
+                    <span class="cmp-th-sub" data-i18n="price_custom">Custom</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="cmp-group-row">
+                  <th scope="colgroup" colspan="4" data-i18n="cmp_g1">Core Billing &amp; Shop Setup</th>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="sf_1">Basic POS &amp; Billing</th>
+                  <td data-i18n="cmp_yes">Included</td>
+                  <td class="cmp-col-featured" data-i18n="cmp_yes">Included</td>
+                  <td data-i18n="cmp_yes">Included</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmp_shops">Shop Locations</th>
+                  <td data-i18n="sf_4">Single Shop</td>
+                  <td class="cmp-col-featured" data-i18n="cmp_single_or_add">Single Shop</td>
+                  <td data-i18n="ef_2">Multiple Shops / Branches</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmp_staff">Staff Accounts &amp; Roles</th>
+                  <td data-i18n="cmp_limited">Limited</td>
+                  <td class="cmp-col-featured" data-i18n="bf_8">Multiple Staff Accounts</td>
+                  <td data-i18n="ef_3">Advanced Permissions</td>
+                </tr>
+
+                <tr class="cmp-group-row">
+                  <th scope="colgroup" colspan="4" data-i18n="cmp_g2">Inventory &amp; Serial Control</th>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="sf_2">Product &amp; Stock Management</th>
+                  <td data-i18n="cmp_basic">Basic</td>
+                  <td class="cmp-col-featured" data-i18n="bf_2">Advanced Inventory</td>
+                  <td data-i18n="cmp_multi_wh">Multi-Branch Inventory</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="bf_3">Barcode Management</th>
+                  <td class="cmp-dash" aria-label="Not included">—</td>
+                  <td class="cmp-col-featured" data-i18n="cmp_yes">Included</td>
+                  <td data-i18n="cmp_yes">Included</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="bf_4">Warranty &amp; Serial Number Tracking</th>
+                  <td class="cmp-dash" aria-label="Not included">—</td>
+                  <td class="cmp-col-featured" data-i18n="cmp_yes">Included</td>
+                  <td data-i18n="cmp_yes">Included</td>
+                </tr>
+
+                <tr class="cmp-group-row">
+                  <th scope="colgroup" colspan="4" data-i18n="cmp_g3">Finance, AI &amp; Reporting</th>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="bf_5">Credit / Udhaar Management</th>
+                  <td class="cmp-dash" aria-label="Not included">—</td>
+                  <td class="cmp-col-featured" data-i18n="cmp_yes">Included</td>
+                  <td data-i18n="cmp_yes">Included</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmp_ai_row">AI Business Assistant</th>
+                  <td class="cmp-dash" aria-label="Not included">—</td>
+                  <td class="cmp-col-featured" data-i18n="cmp_ai_planned">Planned / Demo</td>
+                  <td data-i18n="cmp_ai_planned">Planned / Demo</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmp_rep_row">Reporting &amp; Analytics</th>
+                  <td data-i18n="sf_3">Basic Reports</td>
+                  <td class="cmp-col-featured" data-i18n="bf_7">Advanced Reports</td>
+                  <td data-i18n="ef_4">Custom Reports</td>
+                </tr>
+
+                <tr class="cmp-group-row">
+                  <th scope="colgroup" colspan="4" data-i18n="cmp_g4">Support &amp; Integrations</th>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="ef_5">Priority Support</th>
+                  <td data-i18n="cmp_std_sup">Standard</td>
+                  <td class="cmp-col-featured" data-i18n="cmp_std_sup">Standard</td>
+                  <td data-i18n="cmp_pri_sup">Dedicated Priority</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="ef_6">Custom Integrations</th>
+                  <td class="cmp-dash" aria-label="Not included">—</td>
+                  <td class="cmp-dash cmp-col-featured" aria-label="Not included">—</td>
+                  <td data-i18n="cmp_yes">Included</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. FREQUENTLY ASKED QUESTIONS (ACCORDION) -->
+      <section class="section reveal" id="faq">
+        <div class="container faq-layout">
+          <div class="faq-intro">
+            <p class="section-kicker" data-i18n="faq_kicker">Questions &amp; Answers</p>
+            <h2 class="section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
+            <p class="section-subtitle" data-i18n="faq_subtitle">
+              Clear answers on plan upgrades, onboarding training, multi-shop setup, and data security.
+            </p>
+          </div>
+
+          <div class="faq-list" data-testid="faq-accordion">
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="true"
+                aria-controls="faq-ans-1"
+                id="faq-btn-1"
+              >
+                <span data-i18n="faq_q1">Can I change plans?</span>
+                <svg class="icon-sm faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-ans-1" role="region" aria-labelledby="faq-btn-1">
+                <p data-i18n="faq_a1">
+                  Yes. Businesses can start on the Starter tier and move up to Business or Enterprise as inventory, barcode, udhaar, or branch requirements grow—without losing existing product or ledger history.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-ans-2"
+                id="faq-btn-2"
+              >
+                <span data-i18n="faq_q2">Is training available?</span>
+                <svg class="icon-sm faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-ans-2" role="region" aria-labelledby="faq-btn-2" hidden>
+                <p data-i18n="faq_a2">
+                  Yes. We provide guided onboarding and walkthrough support in both Nepali and English so shop owners, cashiers, and store managers can set up billing, stock, and customer credit comfortably.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-ans-3"
+                id="faq-btn-3"
+              >
+                <span data-i18n="faq_q3">Can I use it for multiple shops?</span>
+                <svg class="icon-sm faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-ans-3" role="region" aria-labelledby="faq-btn-3" hidden>
+                <p data-i18n="faq_a3">
+                  Starter supports a single shop counter. For multiple shops, warehouses, branch-level stock transfers, and consolidated owner reporting, choose our Enterprise plan.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-ans-4"
+                id="faq-btn-4"
+              >
+                <span data-i18n="faq_q4">Is my data secure?</span>
+                <svg class="icon-sm faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-ans-4" role="region" aria-labelledby="faq-btn-4" hidden>
+                <p data-i18n="faq_a4">
+                  Yes. Role-based access keeps sensitive purchase margins, udhaar ledgers, and branch reports restricted by staff role, and this public website never connects to or exposes private shop records.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CONTACT SALES SECTION -->
+      <section class="section section-alt reveal" id="contact-sales">
+        <div class="container contact-grid">
+          <div class="contact-info">
+            <p class="section-kicker" data-i18n="cs_kicker">Contact Sales</p>
+            <h2 class="section-title" data-i18n="cs_title">
+              Ready to plan BYAPARSUTRA for your business?
+            </h2>
+            <p class="section-subtitle" data-i18n="cs_subtitle">
+              Final Business pricing is coming soon and Enterprise plans are quoted around your branches and integrations. Send your business details below to request a walkthrough or custom quote.
+            </p>
+
+            <div class="contact-details-list">
+              <div class="contact-detail-item">
+                <span class="contact-detail-label" data-i18n="contact_email_lbl">Email</span>
+                <a href="mailto:contact@byaparsutra.qzz.io" class="contact-detail-val" data-contact-email>
+                  contact@byaparsutra.qzz.io
+                </a>
+              </div>
+              <div class="contact-detail-item">
+                <span class="contact-detail-label" data-i18n="contact_phone_lbl">Phone</span>
+                <a href="tel:+9779707488977" class="contact-detail-val tabular-nums" data-contact-phone>
+                  +977-9707488977
+                </a>
+              </div>
+              <div class="contact-detail-item">
+                <span class="contact-detail-label" data-i18n="contact_office_lbl">Office Location</span>
+                <span class="contact-detail-val" data-contact-address>
+                  Lekebeshi-4, Surkhet, Nepal
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <form id="sales-inquiry-form" class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="sales-plan" data-i18n="form_plan_lbl">Selected Plan</label>
+                  <select id="sales-plan" name="plan">
+                    <option value="starter" data-i18n="opt_starter">Starter — Free</option>
+                    <option value="business" selected data-i18n="opt_business">Business — Price TBD (Most Popular)</option>
+                    <option value="enterprise" data-i18n="opt_enterprise">Enterprise — Custom Pricing</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="sales-cycle" data-i18n="form_cycle_lbl">Billing Preference</label>
+                  <select id="sales-cycle" name="cycle">
+                    <option value="monthly" selected data-i18n="bill_monthly">Monthly</option>
+                    <option value="yearly" data-i18n="bill_yearly">Yearly</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="sales-name" data-i18n="form_name_lbl">Full Name</label>
+                  <input
+                    type="text"
+                    id="sales-name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                    placeholder="e.g. Ramesh Adhikari"
+                    data-i18n-placeholder="form_name_ph"
+                  />
+                  <span class="field-error" id="sales-error-name" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="sales-business" data-i18n="form_biz_lbl">Business Name</label>
+                  <input
+                    type="text"
+                    id="sales-business"
+                    name="business"
+                    placeholder="e.g. Sagarmatha Traders"
+                    data-i18n-placeholder="form_biz_ph"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="sales-email" data-i18n="form_email_lbl">Email Address</label>
+                  <input
+                    type="email"
+                    id="sales-email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                    placeholder="name@business.com"
+                    data-i18n-placeholder="form_email_ph"
+                  />
+                  <span class="field-error" id="sales-error-email" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="sales-phone" data-i18n="form_phone_lbl">Phone Number</label>
+                  <input
+                    type="tel"
+                    id="sales-phone"
+                    name="phone"
+                    autocomplete="tel"
+                    placeholder="+977 98XXXXXXXX"
+                    data-i18n-placeholder="form_phone_ph"
+                  />
+                  <span class="field-error" id="sales-error-phone" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="sales-message" data-i18n="form_msg_lbl">Message</label>
+                <textarea
+                  id="sales-message"
+                  name="message"
+                  rows="3"
+                  required
+                  placeholder="Tell us about your number of shops, staff counters, or workflow needs..."
+                  data-i18n-placeholder="sales_msg_ph"
+                ></textarea>
+                <span class="field-error" id="sales-error-message" aria-live="polite"></span>
+              </div>
+
+              <div class="form-footer">
+                <p class="form-static-note" data-i18n="sales_static_note">
+                  Static preview form: no payment or automated subscription is processed here.
+                </p>
+                <button type="submit" class="btn btn-primary" data-i18n="sales_submit">
+                  Prepare Sales Inquiry
+                </button>
+              </div>
+
+              <div id="sales-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FINAL CTA SECTION -->
+      <section class="cta-section reveal" id="pricing-cta">
+        <div class="container">
+          <div class="cta-box">
+            <p class="cta-kicker" data-i18n="cta_kicker">आजै सुरु गर्नुहोस् · Get Started Today</p>
+            <h2 class="cta-title" data-i18n="cta_title">
+              आजै आफ्नो व्यापारलाई व्यवस्थित बनाउनुहोस्।
+            </h2>
+            <p class="cta-subtitle" data-i18n="cta_subtitle">
+              Take Your Business Management to the Next Level.
+            </p>
+            <div class="cta-actions pricing-cta-actions">
+              <a
+                href="https://app.byaparsutra.cv"
+                class="btn btn-white btn-lg"
+                data-login-link
+                data-i18n="cta_button"
+              >
+                Login to BYAPARSUTRA
+              </a>
+              <a
+                href="./index.html"
+                class="btn btn-outline-white btn-lg"
+                data-i18n="cta_back_home"
+              >
+                Back to Homepage
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand-col">
+          <a href="./index.html" class="brand-lockup footer-brand">
+            <img src="./assets/logo.svg" alt="BYAPARSUTRA logo" class="brand-logo" width="30" height="30" />
+            <span class="brand-text">
+              <span class="brand-en">BYAPARSUTRA</span>
+              <span class="brand-sep" aria-hidden="true">·</span>
+              <span class="brand-ne">व्यापारसूत्र</span>
+            </span>
+          </a>
+          <p class="footer-desc" data-i18n="footer_desc">
+            व्यापार व्यवस्थापन प्रणाली — Modern, organized ERP software for sales, inventory, billing, and credit management in Nepal.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_quick">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="./index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="./index.html#features" data-i18n="nav_features">Features</a></li>
+            <li><a href="#pricing-hero" data-i18n="nav_pricing">Pricing</a></li>
+            <li><a href="./support.html" data-i18n="nav_support">Support</a></li>
+            <li><a href="./index.html#about" data-i18n="nav_about">About Us</a></li>
+            <li><a href="./index.html#contact" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_pricing_nav">Plans &amp; Guides</h3>
+          <ul class="footer-links">
+            <li><a href="#plans" data-i18n="footer_all_plans">All Subscription Plans</a></li>
+            <li><a href="#comparison" data-i18n="footer_compare">Feature Comparison</a></li>
+            <li><a href="#faq" data-i18n="footer_faq">Pricing FAQ</a></li>
+            <li><a href="#contact-sales" data-i18n="cta_contact_sales">Contact Sales</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_contact">Contact</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:contact@byaparsutra.qzz.io" data-contact-email>contact@byaparsutra.qzz.io</a></li>
+            <li><a href="tel:+9779707488977" class="tabular-nums" data-contact-phone>+977-9707488977</a></li>
+            <li><span data-contact-address>Lekebeshi-4, Surkhet, Nepal</span></li>
+            <li class="footer-login-item">
+              <a href="https://app.byaparsutra.cv" class="footer-login-link" data-login-link data-i18n="cta_button">
+                Login to BYAPARSUTRA
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p class="copyright">
+          © <span id="copyright-year">2026</span> BYAPARSUTRA (<span data-i18n="brand_ne_name">व्यापारसूत्र</span>).
+          <span data-i18n="footer_rights">All rights reserved.</span>
+        </p>
+        <p class="footer-tagline" data-i18n="footer_tagline">व्यापार व्यवस्थापन प्रणाली</p>
+      </div>
+    </footer>
+
+    <!-- Back-to-top button -->
+    <button
+      type="button"
+      id="back-to-top"
+      class="back-to-top"
+      aria-label="Back to top"
+      hidden
+    >
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m18 15-6-6-6 6"></path>
+      </svg>
+    </button>
+
+    <script src="./pricing.js" defer></script>
+  </body>
+</html>
