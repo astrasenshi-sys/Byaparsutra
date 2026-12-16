@@ -1,0 +1,2048 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BYAPARSUTRA (व्यापारसूत्र) — Your Entire Business, One Smart System</title>
+    <meta
+      name="description"
+      content="BYAPARSUTRA (व्यापारसूत्र) is a Nepal-focused business management ERP platform for sales, POS billing, inventory control, udhaar credit tracking, warranty, and multi-shop operations."
+    />
+    <meta property="og:title" content="BYAPARSUTRA (व्यापारसूत्र) — Business Management ERP" />
+    <meta
+      property="og:description"
+      content="Manage sales, inventory, billing and daily business operations from one powerful platform."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('byaparsutra_theme');
+          if (savedTheme === 'dark' || savedTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+          } else if (
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+          ) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {
+          // Ignore storage errors on restricted origins
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip_link">Skip to main content</a>
+
+    <!-- Sticky Responsive Navigation Bar -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand-lockup" aria-label="BYAPARSUTRA Home">
+          <img
+            src="./assets/logo.svg"
+            alt="BYAPARSUTRA logo"
+            class="brand-logo"
+            width="34"
+            height="34"
+          />
+          <span class="brand-text">
+            <span class="brand-en">BYAPARSUTRA</span>
+            <span class="brand-sep" aria-hidden="true">·</span>
+            <span class="brand-ne">व्यापारसूत्र</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#home" class="nav-link" data-i18n="nav_home">Home</a>
+          <a href="#features" class="nav-link" data-i18n="nav_features">Features</a>
+          <a href="#solutions" class="nav-link" data-i18n="nav_solutions">Solutions</a>
+          <a href="#about" class="nav-link" data-i18n="nav_about">About Us</a>
+          <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="lang-toggle"
+            class="utility-btn lang-btn"
+            aria-label="Switch language to Nepali"
+            data-testid="lang-toggle"
+          >
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="lang-toggle-label">नेपाली</span>
+          </button>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            class="utility-btn icon-only-btn"
+            aria-label="Switch to dark theme"
+            aria-pressed="false"
+            data-testid="theme-toggle"
+          >
+            <svg class="icon-sm icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-sm icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+
+          <a
+            href="http://localhost:3001/login"
+            class="btn btn-primary header-login-btn"
+            data-login-link
+            data-i18n="nav_login"
+          >
+            Login
+          </a>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="hamburger-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg class="icon-md icon-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg class="icon-md icon-menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <div class="container mobile-drawer-inner">
+          <nav class="mobile-nav" aria-label="Mobile navigation">
+            <a href="#home" class="mobile-nav-link" data-i18n="nav_home">Home</a>
+            <a href="#features" class="mobile-nav-link" data-i18n="nav_features">Features</a>
+            <a href="#solutions" class="mobile-nav-link" data-i18n="nav_solutions">Solutions</a>
+            <a href="#about" class="mobile-nav-link" data-i18n="nav_about">About Us</a>
+            <a href="#contact" class="mobile-nav-link" data-i18n="nav_contact">Contact</a>
+          </nav>
+          <div class="mobile-drawer-controls">
+            <button type="button" id="mobile-lang-toggle" class="btn btn-secondary btn-full">
+              <span id="mobile-lang-label">नेपाली भाषामा हेर्नुहोस्</span>
+            </button>
+            <a
+              href="http://localhost:3001/login"
+              class="btn btn-primary btn-full"
+              data-login-link
+              data-i18n="nav_login"
+            >
+              Login
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 4. HERO SECTION -->
+      <section class="hero-section" id="home">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">
+              <span data-i18n="hero_kicker">व्यापारसूत्र · व्यापार व्यवस्थापन प्रणाली</span>
+            </p>
+            <h1 class="hero-title" data-i18n="hero_title">
+              Your Entire Business, One Smart System.
+            </h1>
+            <p class="hero-slogan-alt" data-i18n="hero_slogan_alt">
+              तपाईंको सम्पूर्ण व्यापार, एउटै प्रणालीमा।
+            </p>
+            <p class="hero-desc" data-i18n="hero_desc">
+              Manage sales, inventory, billing and daily business operations from one powerful platform.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                href="http://localhost:3001/login"
+                class="btn btn-primary btn-lg"
+                data-login-link
+                data-i18n="hero_cta_start"
+              >
+                सुरु गर्नुहोस्
+              </a>
+              <a
+                href="http://localhost:3001/login"
+                class="btn btn-secondary btn-lg"
+                data-login-link
+                data-i18n="hero_cta_login"
+              >
+                Login
+              </a>
+            </div>
+
+            <div class="hero-meta-line">
+              <a href="#ai-assistant" class="text-link" data-i18n="hero_explore_ai">
+                Explore AI &amp; dashboard preview
+              </a>
+              <span aria-hidden="true">·</span>
+              <span data-i18n="hero_meta_note">Built for Retail, Wholesale &amp; Distributors</span>
+            </div>
+          </div>
+
+          <!-- Hero ERP Dashboard Mockup (Fictional Demonstration Data Only) -->
+          <div class="hero-mockup-wrap" aria-label="BYAPARSUTRA ERP Dashboard Preview">
+            <div class="erp-window">
+              <div class="erp-window-bar">
+                <div class="erp-window-brand">
+                  <span class="erp-window-title" data-i18n="mock_org">Himalayan Traders · Kathmandu</span>
+                  <span class="erp-window-sep" aria-hidden="true">/</span>
+                  <span class="erp-window-sub" data-i18n="mock_demo_note">Sample Demonstration View</span>
+                </div>
+                <span class="erp-window-date tabular-nums" data-i18n="mock_date">Mangsir 2083</span>
+              </div>
+
+              <!-- Revenue Cards -->
+              <div class="mock-kpi-grid">
+                <div class="mock-kpi-card">
+                  <span class="mock-kpi-label" data-i18n="mock_kpi_today">Today's Sales</span>
+                  <strong class="mock-kpi-value tabular-nums">NPR 1,48,250</strong>
+                  <span class="mock-kpi-delta positive" data-i18n="mock_kpi_today_sub">+14.2% vs yesterday</span>
+                </div>
+                <div class="mock-kpi-card">
+                  <span class="mock-kpi-label" data-i18n="mock_kpi_month">Monthly Revenue</span>
+                  <strong class="mock-kpi-value tabular-nums">NPR 34,82,900</strong>
+                  <span class="mock-kpi-delta" data-i18n="mock_kpi_month_sub">248 invoices issued</span>
+                </div>
+                <div class="mock-kpi-card">
+                  <span class="mock-kpi-label" data-i18n="mock_kpi_stock">Stock Valuation</span>
+                  <strong class="mock-kpi-value tabular-nums">NPR 18,45,000</strong>
+                  <span class="mock-kpi-delta" data-i18n="mock_kpi_stock_sub">412 active SKUs</span>
+                </div>
+              </div>
+
+              <!-- Sales Summary Chart & Inventory Overview -->
+              <div class="mock-middle-grid">
+                <div class="mock-panel">
+                  <div class="mock-panel-head">
+                    <span class="mock-panel-title" data-i18n="mock_chart_title">Weekly Sales Summary</span>
+                    <span class="mock-panel-meta tabular-nums" data-i18n="mock_chart_meta">Sun – Sat</span>
+                  </div>
+                  <div class="mock-bar-chart" role="img" aria-label="Weekly sales bar chart showing steady growth across 7 days">
+                    <div class="bar-col">
+                      <span class="bar-fill" style="height: 54%"></span>
+                      <span class="bar-day" data-i18n="day_sun">Sun</span>
+                    </div>
+                    <div class="bar-col">
+                      <span class="bar-fill" style="height: 68%"></span>
+                      <span class="bar-day" data-i18n="day_mon">Mon</span>
+                    </div>
+                    <div class="bar-col">
+                      <span class="bar-fill" style="height: 61%"></span>
+                      <span class="bar-day" data-i18n="day_tue">Tue</span>
+                    </div>
+                    <div class="bar-col">
+                      <span class="bar-fill" style="height: 79%"></span>
+                      <span class="bar-day" data-i18n="day_wed">Wed</span>
+                    </div>
+                    <div class="bar-col">
+                      <span class="bar-fill" style="height: 72%"></span>
+                      <span class="bar-day" data-i18n="day_thu">Thu</span>
+                    </div>
+                    <div class="bar-col">
+                      <span class="bar-fill" style="height: 88%"></span>
+                      <span class="bar-day" data-i18n="day_fri">Fri</span>
+                    </div>
+                    <div class="bar-col">
+                      <span class="bar-fill bar-fill-active" style="height: 95%"></span>
+                      <span class="bar-day" data-i18n="day_sat">Sat</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mock-panel">
+                  <div class="mock-panel-head">
+                    <span class="mock-panel-title" data-i18n="mock_inv_title">Inventory Overview</span>
+                    <span class="mock-panel-meta tabular-nums" data-i18n="mock_inv_meta">3 items</span>
+                  </div>
+                  <ul class="mock-inv-list">
+                    <li class="mock-inv-item">
+                      <div class="mock-inv-row">
+                        <span data-i18n="mock_inv_item1">43" Smart LED TV</span>
+                        <span class="tabular-nums" data-i18n="mock_inv_qty1">18 units</span>
+                      </div>
+                      <div class="progress-track"><span class="progress-bar" style="width: 78%"></span></div>
+                    </li>
+                    <li class="mock-inv-item">
+                      <div class="mock-inv-row">
+                        <span data-i18n="mock_inv_item2">20W Fast Charger</span>
+                        <span class="tabular-nums" data-i18n="mock_inv_qty2">64 units</span>
+                      </div>
+                      <div class="progress-track"><span class="progress-bar" style="width: 90%"></span></div>
+                    </li>
+                    <li class="mock-inv-item">
+                      <div class="mock-inv-row">
+                        <span data-i18n="mock_inv_item3">80mm Thermal Roll</span>
+                        <span class="tabular-nums low-stock-text" data-i18n="mock_inv_qty3">Low · 6 left</span>
+                      </div>
+                      <div class="progress-track"><span class="progress-bar progress-low" style="width: 22%"></span></div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Recent Transactions -->
+              <div class="mock-table-panel">
+                <div class="mock-panel-head">
+                  <span class="mock-panel-title" data-i18n="mock_tx_title">Recent Transactions</span>
+                  <span class="mock-panel-meta" data-i18n="mock_tx_meta">Demo ledger entries</span>
+                </div>
+                <div class="mock-table-scroll">
+                  <table class="mock-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="th_invoice">Invoice</th>
+                        <th data-i18n="th_party">Customer / Party</th>
+                        <th data-i18n="th_type">Mode</th>
+                        <th class="text-right" data-i18n="th_amount">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="mono tabular-nums">INV-2083-104</td>
+                        <td data-i18n="tx_party_1">Nabin Electronics</td>
+                        <td data-i18n="tx_mode_paid">Paid · Cash</td>
+                        <td class="text-right mono tabular-nums">NPR 42,500</td>
+                      </tr>
+                      <tr>
+                        <td class="mono tabular-nums">INV-2083-103</td>
+                        <td data-i18n="tx_party_2">Patan Wholesale Mart</td>
+                        <td data-i18n="tx_mode_credit">Credit · Udhaar</td>
+                        <td class="text-right mono tabular-nums">NPR 68,200</td>
+                      </tr>
+                      <tr>
+                        <td class="mono tabular-nums">INV-2083-102</td>
+                        <td data-i18n="tx_party_3">Aarav Retail Counter</td>
+                        <td data-i18n="tx_mode_qr">Paid · QR</td>
+                        <td class="text-right mono tabular-nums">NPR 14,950</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. TRUST / HIGHLIGHT STRIP -->
+      <section class="highlight-strip" aria-label="Core System Highlights">
+        <div class="container highlight-grid">
+          <div class="highlight-item">
+            <div class="highlight-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+                <path d="M8 7h8"></path>
+                <path d="M8 11h8"></path>
+                <path d="M8 15h5"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="highlight-title" data-i18n="hl_billing_title">Smart Billing</h2>
+              <p class="highlight-desc" data-i18n="hl_billing_desc">Clean invoices and instant daily checkout</p>
+            </div>
+          </div>
+
+          <div class="highlight-item">
+            <div class="highlight-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+                <path d="m3.3 7 8.7 5 8.7-5"></path>
+                <path d="M12 22V12"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="highlight-title" data-i18n="hl_inventory_title">Inventory Control</h2>
+              <p class="highlight-desc" data-i18n="hl_inventory_desc">Live stock tracking and reorder visibility</p>
+            </div>
+          </div>
+
+          <div class="highlight-item">
+            <div class="highlight-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18"></path>
+                <path d="m19 9-5 5-4-4-3 3"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="highlight-title" data-i18n="hl_reports_title">Business Reports</h2>
+              <p class="highlight-desc" data-i18n="hl_reports_desc">Clear sales, purchase, and credit insights</p>
+            </div>
+          </div>
+
+          <div class="highlight-item">
+            <div class="highlight-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="highlight-title" data-i18n="hl_security_title">Secure Access</h2>
+              <p class="highlight-desc" data-i18n="hl_security_desc">Role-based staff accounts and control</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FEATURES SECTION -->
+      <section class="section reveal" id="features">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker" data-i18n="features_kicker">Core Capabilities</p>
+            <h2 class="section-title" data-i18n="features_title">
+              व्यापार व्यवस्थापनका सबै आवश्यक सुविधा
+            </h2>
+            <p class="section-subtitle" data-i18n="features_subtitle">
+              Practical tools built for everyday Nepalese shop counters, warehouses, and multi-branch operations.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="M6 8h.01"></path>
+                  <path d="M10 8h8"></path>
+                  <path d="M6 12h12"></path>
+                  <path d="M6 16h8"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title" data-i18n="feat_1_title">POS &amp; Billing</h3>
+              <p class="feature-desc" data-i18n="feat_1_desc">
+                Fast and organized sales billing with instant receipts, discounts, and multi-mode payment recording.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <h3 class="feature-title" data-i18n="feat_2_title">Inventory Management</h3>
+              <p class="feature-desc" data-i18n="feat_2_desc">
+                Monitor stock quantities, inward purchases, product movement, and low-stock items at a glance.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                  <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                  <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                  <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                  <path d="M8 7v10"></path>
+                  <path d="M12 7v10"></path>
+                  <path d="M16 7v10"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title" data-i18n="feat_3_title">Barcode Scanning</h3>
+              <p class="feature-desc" data-i18n="feat_3_desc">
+                Simplify product lookup, price checks, and counter checkout using standard barcode workflows.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title" data-i18n="feat_4_title">Staff Management</h3>
+              <p class="feature-desc" data-i18n="feat_4_desc">
+                Manage staff accounts and role-based access so cashiers, managers, and owners see what they need.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                  <path d="M9 8h6"></path>
+                  <path d="M9 12h4"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title" data-i18n="feat_5_title">Credit / Udhaar Management</h3>
+              <p class="feature-desc" data-i18n="feat_5_desc">
+                Track customer credit balances, partial settlements, and due payment histories without paper ledgers.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title" data-i18n="feat_6_title">Warranty Management</h3>
+              <p class="feature-desc" data-i18n="feat_6_desc">
+                Record device serial numbers, warranty periods, and service claim dates for electronics and appliances.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </div>
+              <h3 class="feature-title" data-i18n="feat_7_title">Sales &amp; Purchase Reports</h3>
+              <p class="feature-desc" data-i18n="feat_7_desc">
+                Understand daily turnover, supplier purchases, margins, and top-moving items with clear reports.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </div>
+              <h3 class="feature-title" data-i18n="feat_8_title">Multiple Shop Management</h3>
+              <p class="feature-desc" data-i18n="feat_8_desc">
+                Oversee multiple store branches, counters, and stock transfers from one unified owner dashboard.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PRODUCT PREVIEW SECTION -->
+      <section class="section section-alt reveal" id="preview">
+        <div class="container">
+          <div class="section-header preview-header-row">
+            <div>
+              <p class="section-kicker" data-i18n="preview_kicker">Product Preview</p>
+              <h2 class="section-title" data-i18n="preview_title">
+                Designed for clarity across every desk
+              </h2>
+              <p class="section-subtitle" data-i18n="preview_subtitle">
+                Switch through the core BYAPARSUTRA modules below to inspect how billing, stock, and reporting fit together.
+              </p>
+            </div>
+
+            <!-- Interactive Workspace Tab Selector -->
+            <div class="preview-tabs" role="tablist" aria-label="ERP Workspace Preview Tabs">
+              <button
+                type="button"
+                role="tab"
+                class="preview-tab is-active"
+                aria-selected="true"
+                aria-controls="panel-analytics"
+                id="tab-analytics"
+                data-preview-tab="analytics"
+                data-i18n="tab_analytics"
+              >
+                Sales Analytics
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="preview-tab"
+                aria-selected="false"
+                aria-controls="panel-billing"
+                id="tab-billing"
+                data-preview-tab="billing"
+                data-i18n="tab_billing"
+              >
+                POS Billing
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="preview-tab"
+                aria-selected="false"
+                aria-controls="panel-inventory"
+                id="tab-inventory"
+                data-preview-tab="inventory"
+                data-i18n="tab_inventory"
+              >
+                Inventory &amp; Warranty
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="preview-tab"
+                aria-selected="false"
+                aria-controls="panel-reports"
+                id="tab-reports"
+                data-preview-tab="reports"
+                data-i18n="tab_reports"
+              >
+                Business Reports
+              </button>
+            </div>
+          </div>
+
+          <!-- Mockup Shell -->
+          <div class="preview-shell" aria-live="polite">
+            <div class="preview-shell-sidebar">
+              <div class="preview-sidebar-brand">
+                <img src="./assets/logo.svg" alt="" width="24" height="24" />
+                <span>BYAPARSUTRA</span>
+              </div>
+              <ul class="preview-sidebar-nav" aria-hidden="true">
+                <li data-preview-nav="analytics" class="is-active" data-i18n="side_dash">Dashboard</li>
+                <li data-preview-nav="billing" data-i18n="side_pos">POS Counter</li>
+                <li data-preview-nav="inventory" data-i18n="side_inv">Stock &amp; Serials</li>
+                <li data-preview-nav="reports" data-i18n="side_rep">Reports &amp; Udhaar</li>
+              </ul>
+              <div class="preview-sidebar-branch">
+                <span class="preview-branch-label" data-i18n="side_branch_lbl">Active Branch</span>
+                <strong data-i18n="side_branch_val">New Road Main</strong>
+              </div>
+            </div>
+
+            <div class="preview-shell-main">
+              <!-- Panel 1: Sales Analytics -->
+              <div class="preview-panel is-active" id="panel-analytics" role="tabpanel" aria-labelledby="tab-analytics">
+                <div class="panel-top-row">
+                  <div>
+                    <h3 class="panel-heading" data-i18n="p1_heading">Sales &amp; Branch Overview</h3>
+                    <p class="panel-caption" data-i18n="p1_caption">Static demonstration interface · Sample Nepalese trading data</p>
+                  </div>
+                  <span class="panel-period tabular-nums" data-i18n="p1_period">Fiscal Year 2083/84</span>
+                </div>
+
+                <div class="p1-metrics">
+                  <div class="p1-metric-box">
+                    <span data-i18n="p1_m1_lbl">Net Sales (30 Days)</span>
+                    <strong class="tabular-nums">NPR 42,18,600</strong>
+                  </div>
+                  <div class="p1-metric-box">
+                    <span data-i18n="p1_m2_lbl">Gross Profit Margin</span>
+                    <strong class="tabular-nums">18.4%</strong>
+                  </div>
+                  <div class="p1-metric-box">
+                    <span data-i18n="p1_m3_lbl">Udhaar Receivable</span>
+                    <strong class="tabular-nums">NPR 4,12,000</strong>
+                  </div>
+                  <div class="p1-metric-box">
+                    <span data-i18n="p1_m4_lbl">Active Branches</span>
+                    <strong class="tabular-nums" data-i18n="p1_m4_val">3 Locations</strong>
+                  </div>
+                </div>
+
+                <div class="p1-split">
+                  <div class="p1-chart-box">
+                    <div class="mock-panel-head">
+                      <span class="mock-panel-title" data-i18n="p1_chart_title">Monthly Sales vs Purchase Trend</span>
+                      <span class="mock-panel-meta" data-i18n="p1_chart_legend">Sales · Purchase</span>
+                    </div>
+                    <svg class="trend-svg" viewBox="0 0 460 150" fill="none" aria-label="Sales and purchase trend graph">
+                      <line x1="0" y1="30" x2="460" y2="30" class="chart-grid-line" />
+                      <line x1="0" y1="75" x2="460" y2="75" class="chart-grid-line" />
+                      <line x1="0" y1="120" x2="460" y2="120" class="chart-grid-line" />
+                      <path d="M18 112 L92 92 L166 98 L240 66 L314 54 L388 38 L442 26" stroke="#A72F4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M18 126 L92 114 L166 118 L240 94 L314 86 L388 74 L442 64" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+                      <circle cx="240" cy="66" r="4.5" fill="#A72F4B" />
+                      <circle cx="388" cy="38" r="4.5" fill="#A72F4B" />
+                      <circle cx="442" cy="26" r="5" fill="#A72F4B" />
+                    </svg>
+                  </div>
+
+                  <div class="p1-branch-box">
+                    <div class="mock-panel-head">
+                      <span class="mock-panel-title" data-i18n="p1_branch_title">Branch Performance</span>
+                      <span class="mock-panel-meta" data-i18n="p1_branch_meta">Today</span>
+                    </div>
+                    <div class="branch-list">
+                      <div class="branch-row">
+                        <span data-i18n="br_1">New Road Main</span>
+                        <span class="mono tabular-nums">NPR 86,400</span>
+                      </div>
+                      <div class="branch-row">
+                        <span data-i18n="br_2">Patan Counter</span>
+                        <span class="mono tabular-nums">NPR 39,150</span>
+                      </div>
+                      <div class="branch-row">
+                        <span data-i18n="br_3">Pokhara Depot</span>
+                        <span class="mono tabular-nums">NPR 22,700</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 2: POS Billing -->
+              <div class="preview-panel" id="panel-billing" role="tabpanel" aria-labelledby="tab-billing" hidden>
+                <div class="panel-top-row">
+                  <div>
+                    <h3 class="panel-heading" data-i18n="p2_heading">POS &amp; Counter Billing</h3>
+                    <p class="panel-caption" data-i18n="p2_caption">Barcode scan lookup, serial assignment, and split payment summary</p>
+                  </div>
+                  <span class="panel-period mono tabular-nums">BILL #2083-105</span>
+                </div>
+
+                <div class="p2-pos-grid">
+                  <div class="p2-cart">
+                    <div class="p2-scan-bar">
+                      <span class="mono" data-i18n="p2_scan_hint">Scan barcode or search SKU: 8901425001...</span>
+                    </div>
+                    <table class="mock-table">
+                      <thead>
+                        <tr>
+                          <th data-i18n="p2_col_item">Item</th>
+                          <th class="text-right" data-i18n="p2_col_qty">Qty</th>
+                          <th class="text-right" data-i18n="p2_col_rate">Rate</th>
+                          <th class="text-right" data-i18n="p2_col_total">Total</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td data-i18n="p2_item_1">Induction Cooktop 2000W</td>
+                          <td class="text-right mono tabular-nums">2</td>
+                          <td class="text-right mono tabular-nums">4,200</td>
+                          <td class="text-right mono tabular-nums">8,400</td>
+                        </tr>
+                        <tr>
+                          <td data-i18n="p2_item_2">Surge Protector 6-Socket</td>
+                          <td class="text-right mono tabular-nums">3</td>
+                          <td class="text-right mono tabular-nums">850</td>
+                          <td class="text-right mono tabular-nums">2,550</td>
+                        </tr>
+                        <tr>
+                          <td data-i18n="p2_item_3">HDMI 2.1 Braided Cable</td>
+                          <td class="text-right mono tabular-nums">1</td>
+                          <td class="text-right mono tabular-nums">950</td>
+                          <td class="text-right mono tabular-nums">950</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="p2-summary">
+                    <div class="summary-line">
+                      <span data-i18n="p2_sub">Subtotal</span>
+                      <span class="mono tabular-nums">NPR 11,900</span>
+                    </div>
+                    <div class="summary-line">
+                      <span data-i18n="p2_disc">Discount (5%)</span>
+                      <span class="mono tabular-nums">- NPR 595</span>
+                    </div>
+                    <div class="summary-line summary-total">
+                      <span data-i18n="p2_grand">Grand Total</span>
+                      <strong class="mono tabular-nums">NPR 11,305</strong>
+                    </div>
+                    <div class="p2-pay-modes">
+                      <span data-i18n="p2_modes">Cash · QR Pay · Customer Udhaar</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 3: Inventory & Warranty -->
+              <div class="preview-panel" id="panel-inventory" role="tabpanel" aria-labelledby="tab-inventory" hidden>
+                <div class="panel-top-row">
+                  <div>
+                    <h3 class="panel-heading" data-i18n="p3_heading">Product Inventory &amp; Serial Warranty</h3>
+                    <p class="panel-caption" data-i18n="p3_caption">Track batch stock levels, serial numbers, and warranty validity</p>
+                  </div>
+                  <span class="panel-period tabular-nums" data-i18n="p3_period">412 SKUs Tracked</span>
+                </div>
+
+                <div class="mock-table-scroll">
+                  <table class="mock-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="p3_col_sku">SKU / Serial</th>
+                        <th data-i18n="p3_col_prod">Product Name</th>
+                        <th data-i18n="p3_col_war">Warranty</th>
+                        <th class="text-right" data-i18n="p3_col_stock">Available</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="mono tabular-nums">EL-TV43-882</td>
+                        <td data-i18n="p3_r1_name">43" Smart LED TV</td>
+                        <td data-i18n="p3_r1_war">24 Months · Serialized</td>
+                        <td class="text-right mono tabular-nums">18</td>
+                      </tr>
+                      <tr>
+                        <td class="mono tabular-nums">EL-UPS-214</td>
+                        <td data-i18n="p3_r2_name">1200VA Sinewave Inverter</td>
+                        <td data-i18n="p3_r2_war">18 Months · Serialized</td>
+                        <td class="text-right mono tabular-nums">11</td>
+                      </tr>
+                      <tr>
+                        <td class="mono tabular-nums">AC-CHG-049</td>
+                        <td data-i18n="p3_r3_name">20W USB-C Adapter</td>
+                        <td data-i18n="p3_r3_war">6 Months · Standard</td>
+                        <td class="text-right mono tabular-nums">64</td>
+                      </tr>
+                      <tr>
+                        <td class="mono tabular-nums">SP-ROL-012</td>
+                        <td data-i18n="p3_r4_name">80mm Thermal Paper Pack</td>
+                        <td data-i18n="p3_r4_war">Consumable</td>
+                        <td class="text-right mono tabular-nums low-stock-text" data-i18n="p3_r4_qty">6 (Reorder)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Panel 4: Business Reports -->
+              <div class="preview-panel" id="panel-reports" role="tabpanel" aria-labelledby="tab-reports" hidden>
+                <div class="panel-top-row">
+                  <div>
+                    <h3 class="panel-heading" data-i18n="p4_heading">Sales, Purchase &amp; Udhaar Reports</h3>
+                    <p class="panel-caption" data-i18n="p4_caption">Actionable aging breakdown and settlement tracking</p>
+                  </div>
+                  <span class="panel-period" data-i18n="p4_period">Daily · Monthly · Party-wise</span>
+                </div>
+
+                <div class="p4-grid">
+                  <div class="p4-card">
+                    <span class="p4-lbl" data-i18n="p4_c1_lbl">0–15 Days Credit</span>
+                    <strong class="mono tabular-nums">NPR 2,45,000</strong>
+                    <span class="p4-sub" data-i18n="p4_c1_sub">14 regular wholesale parties</span>
+                  </div>
+                  <div class="p4-card">
+                    <span class="p4-lbl" data-i18n="p4_c2_lbl">16–30 Days Credit</span>
+                    <strong class="mono tabular-nums">NPR 1,18,500</strong>
+                    <span class="p4-sub" data-i18n="p4_c2_sub">6 accounts due this week</span>
+                  </div>
+                  <div class="p4-card">
+                    <span class="p4-lbl" data-i18n="p4_c3_lbl">30+ Days Overdue</span>
+                    <strong class="mono tabular-nums low-stock-text">NPR 48,500</strong>
+                    <span class="p4-sub" data-i18n="p4_c3_sub">2 follow-up reminders flagged</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7A. AI BUSINESS ASSISTANT SHOWCASE (PLANNED FEATURE DEMO) -->
+      <section class="section reveal" id="ai-assistant">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker" data-i18n="ai_kicker">Planned AI Feature · DEMO Preview</p>
+            <h2 class="section-title" data-i18n="ai_title">
+              BYAPARSUTRA AI Business Assistant
+            </h2>
+            <p class="section-subtitle" data-i18n="ai_subtitle">
+              Ask questions about stock, daily sales, customer udhaar, or supplier dues in natural Nepali or English. Below is an interactive demonstration using fictional shop data until connected to your live ERP ledger.
+            </p>
+          </div>
+
+          <div class="ai-showcase-grid">
+            <div class="ai-prompts-col">
+              <div class="ai-illustration-card">
+                <svg class="ai-hero-svg" viewBox="0 0 360 112" fill="none" role="img" aria-label="BYAPARSUTRA AI workflow illustration connecting ledger, stock, and sales insights">
+                  <rect x="8" y="10" width="96" height="92" rx="10" class="ai-svg-card" />
+                  <rect x="20" y="24" width="44" height="7" rx="3.5" class="ai-svg-accent" />
+                  <rect x="20" y="42" width="72" height="6" rx="3" class="ai-svg-line" />
+                  <rect x="20" y="56" width="58" height="6" rx="3" class="ai-svg-line" />
+                  <rect x="20" y="70" width="66" height="6" rx="3" class="ai-svg-line" />
+
+                  <path d="M106 56 H138" class="ai-svg-connector" stroke-width="2" stroke-dasharray="4 4" />
+                  <circle cx="164" cy="56" r="22" class="ai-svg-node" />
+                  <path d="M155 56 L161 62 L174 49" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M188 56 H222" class="ai-svg-connector" stroke-width="2" stroke-dasharray="4 4" />
+
+                  <rect x="224" y="10" width="128" height="92" rx="10" class="ai-svg-card" />
+                  <rect x="238" y="24" width="64" height="7" rx="3.5" class="ai-svg-accent" />
+                  <rect x="238" y="58" width="16" height="32" rx="3" class="ai-svg-bar-muted" />
+                  <rect x="262" y="50" width="16" height="40" rx="3" class="ai-svg-bar-muted" />
+                  <rect x="286" y="42" width="16" height="48" rx="3" class="ai-svg-accent" />
+                  <rect x="310" y="54" width="16" height="36" rx="3" class="ai-svg-bar-muted" />
+                </svg>
+                <p class="ai-illustration-caption" data-i18n="ai_illus_caption">
+                  Planned ERP AI Assistant · Click any sample question below to inspect a fictional DEMO answer
+                </p>
+              </div>
+
+              <div class="ai-question-list" role="group" aria-label="Sample AI Assistant Questions">
+                <button type="button" class="ai-q-btn is-active" data-ai-q="products">
+                  <span class="ai-q-text">मेरो पसलमा कति वटा Product छन्?</span>
+                  <span class="ai-q-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="ai-q-btn" data-ai-q="lowstock">
+                  <span class="ai-q-text">कुन सामानको Stock कम छ?</span>
+                  <span class="ai-q-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="ai-q-btn" data-ai-q="udhaar">
+                  <span class="ai-q-text">ग्राहकको कुल उधारो कति छ?</span>
+                  <span class="ai-q-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="ai-q-btn" data-ai-q="todaysales">
+                  <span class="ai-q-text">आज कति बिक्री भयो?</span>
+                  <span class="ai-q-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="ai-q-btn" data-ai-q="profit">
+                  <span class="ai-q-text">यो महिनाको नाफा कति भयो?</span>
+                  <span class="ai-q-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="ai-q-btn" data-ai-q="bestseller">
+                  <span class="ai-q-text">कुन सामान बढी बिक्री भयो?</span>
+                  <span class="ai-q-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="ai-q-btn" data-ai-q="supplier">
+                  <span class="ai-q-text">Supplier लाई कति पैसा दिन बाँकी छ?</span>
+                  <span class="ai-q-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ai-response-col">
+              <div class="ai-chat-window" aria-live="polite" data-testid="ai-demo-window">
+                <div class="ai-chat-header">
+                  <div>
+                    <strong class="ai-chat-title" data-i18n="ai_win_title">BYAPARSUTRA AI Assistant</strong>
+                    <span class="ai-chat-meta" data-i18n="ai_win_meta">DEMO · Fictional Sample Ledger</span>
+                  </div>
+                  <span class="ai-demo-tag" data-i18n="demo_label">DEMO</span>
+                </div>
+
+                <div class="ai-chat-body">
+                  <div class="ai-bubble ai-bubble-user">
+                    <span class="ai-bubble-role" data-i18n="ai_role_owner">Shop Owner</span>
+                    <p id="ai-active-question">मेरो पसलमा कति वटा Product छन्?</p>
+                  </div>
+
+                  <div class="ai-bubble ai-bubble-assistant">
+                    <div class="ai-bubble-head">
+                      <span class="ai-bubble-role" data-i18n="ai_role_bot">BYAPARSUTRA AI · DEMO</span>
+                      <span class="ai-bubble-scope" id="ai-answer-scope">Sample Inventory Summary</span>
+                    </div>
+                    <p class="ai-answer-headline" id="ai-answer-headline">
+                      तपाईंको डेमो पसलमा हाल ४१२ वटा सक्रिय Product (SKUs) र जम्मा ४,८६० थान स्टक उपलब्ध छ।
+                    </p>
+                    <p class="ai-answer-detail" id="ai-answer-detail">
+                      प्रमुख वर्गहरू: स्मार्टफोन (६८), चार्जर र केबल (१,४२०), हेडफोन र अडियो (२४५), र अन्य एसेसरिज (३,१२७)। तीमध्ये ७ वटा सामान न्यून स्टक चेतावनीमा छन्।
+                    </p>
+
+                    <div class="ai-answer-metrics" id="ai-answer-metrics">
+                      <div class="ai-metric-cell">
+                        <span data-i18n="ai_m1_default">Active SKUs (Demo)</span>
+                        <strong class="tabular-nums">412</strong>
+                      </div>
+                      <div class="ai-metric-cell">
+                        <span data-i18n="ai_m2_default">Total Units (Demo)</span>
+                        <strong class="tabular-nums">4,860</strong>
+                      </div>
+                      <div class="ai-metric-cell">
+                        <span data-i18n="ai_m3_default">Low Stock Alerts</span>
+                        <strong class="tabular-nums low-stock-text">7 Items</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ai-chat-footer">
+                  <p data-i18n="ai_disclaimer">
+                    Planned feature preview: All figures above are fictional DEMO examples. Real answers will read from your connected BYAPARSUTRA ERP backend.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7B. SHOP INTELLIGENCE SHOWCASE -->
+      <section class="section section-alt reveal" id="shop-intelligence">
+        <div class="container">
+          <div class="section-header preview-header-row">
+            <div>
+              <p class="section-kicker" data-i18n="si_kicker">Shop Intelligence · DEMO DATA</p>
+              <h2 class="section-title" data-i18n="si_title">
+                Complete Shop Health in One Intelligence View
+              </h2>
+              <p class="section-subtitle" data-i18n="si_subtitle">
+                Planned real-time KPI monitoring across inventory, customer credit, daily turnover, and gross margin (fictional demonstration figures).
+              </p>
+            </div>
+            <span class="demo-notice-inline" data-i18n="si_demo_badge">DEMO DATA · Planned ERP Capability</span>
+          </div>
+
+          <!-- 7 Requested KPI Cards -->
+          <div class="si-kpi-grid">
+            <div class="si-kpi-card">
+              <span class="si-kpi-label" data-i18n="si_k1">Total Products</span>
+              <strong class="si-kpi-val tabular-nums">412</strong>
+              <span class="si-kpi-sub" data-i18n="si_k1_sub">Active catalog SKUs (Demo)</span>
+            </div>
+            <div class="si-kpi-card">
+              <span class="si-kpi-label" data-i18n="si_k2">Available Stock</span>
+              <strong class="si-kpi-val tabular-nums">4,860</strong>
+              <span class="si-kpi-sub" data-i18n="si_k2_sub">Units across 2 counters (Demo)</span>
+            </div>
+            <div class="si-kpi-card">
+              <span class="si-kpi-label" data-i18n="si_k3">Low Stock Alerts</span>
+              <strong class="si-kpi-val tabular-nums low-stock-text">7 Items</strong>
+              <span class="si-kpi-sub" data-i18n="si_k3_sub">Needs reorder review (Demo)</span>
+            </div>
+            <div class="si-kpi-card">
+              <span class="si-kpi-label" data-i18n="si_k4">Customer Outstanding Credit</span>
+              <strong class="si-kpi-val tabular-nums">NPR 4,12,000</strong>
+              <span class="si-kpi-sub" data-i18n="si_k4_sub">22 udhaar accounts (Demo)</span>
+            </div>
+            <div class="si-kpi-card">
+              <span class="si-kpi-label" data-i18n="si_k5">Today's Sales</span>
+              <strong class="si-kpi-val tabular-nums">NPR 1,48,250</strong>
+              <span class="si-kpi-sub positive-text" data-i18n="si_k5_sub">19 bills · Demo value</span>
+            </div>
+            <div class="si-kpi-card">
+              <span class="si-kpi-label" data-i18n="si_k6">Monthly Revenue</span>
+              <strong class="si-kpi-val tabular-nums">NPR 34,82,900</strong>
+              <span class="si-kpi-sub" data-i18n="si_k6_sub">Mangsir demo cycle</span>
+            </div>
+            <div class="si-kpi-card si-kpi-highlight">
+              <span class="si-kpi-label" data-i18n="si_k7">Gross Profit</span>
+              <strong class="si-kpi-val tabular-nums">NPR 6,40,850</strong>
+              <span class="si-kpi-sub positive-text" data-i18n="si_k7_sub">18.4% estimated margin (Demo)</span>
+            </div>
+          </div>
+
+          <div class="si-charts-grid">
+            <div class="si-chart-card">
+              <div class="mock-panel-head">
+                <span class="mock-panel-title" data-i18n="si_chart1_title">Weekly Sales vs Gross Profit (Demo)</span>
+                <span class="mock-panel-meta" data-i18n="si_chart1_leg">Revenue · Gross Profit</span>
+              </div>
+              <svg class="trend-svg" viewBox="0 0 520 175" fill="none" role="img" aria-label="Demonstration chart comparing daily sales revenue and gross profit">
+                <line x1="0" y1="35" x2="520" y2="35" class="chart-grid-line" />
+                <line x1="0" y1="80" x2="520" y2="80" class="chart-grid-line" />
+                <line x1="0" y1="125" x2="520" y2="125" class="chart-grid-line" />
+                <rect x="24" y="68" width="24" height="82" rx="4" class="chart-bar-soft" />
+                <rect x="52" y="114" width="24" height="36" rx="4" class="chart-bar-primary" />
+                <rect x="96" y="54" width="24" height="96" rx="4" class="chart-bar-soft" />
+                <rect x="124" y="106" width="24" height="44" rx="4" class="chart-bar-primary" />
+                <rect x="168" y="62" width="24" height="88" rx="4" class="chart-bar-soft" />
+                <rect x="196" y="110" width="24" height="40" rx="4" class="chart-bar-primary" />
+                <rect x="240" y="40" width="24" height="110" rx="4" class="chart-bar-soft" />
+                <rect x="268" y="96" width="24" height="54" rx="4" class="chart-bar-primary" />
+                <rect x="312" y="48" width="24" height="102" rx="4" class="chart-bar-soft" />
+                <rect x="340" y="102" width="24" height="48" rx="4" class="chart-bar-primary" />
+                <rect x="384" y="28" width="24" height="122" rx="4" class="chart-bar-soft" />
+                <rect x="412" y="88" width="24" height="62" rx="4" class="chart-bar-primary" />
+                <rect x="456" y="20" width="24" height="130" rx="4" class="chart-bar-soft" />
+                <rect x="484" y="82" width="24" height="68" rx="4" class="chart-bar-primary" />
+              </svg>
+            </div>
+
+            <div class="si-chart-card">
+              <div class="mock-panel-head">
+                <span class="mock-panel-title" data-i18n="si_chart2_title">Stock Distribution by Category (Demo)</span>
+                <span class="mock-panel-meta tabular-nums">4,860 units</span>
+              </div>
+              <div class="si-cat-bars">
+                <div class="mock-inv-item">
+                  <div class="mock-inv-row">
+                    <span data-i18n="si_cat1">Chargers &amp; Power</span>
+                    <span class="mono tabular-nums">1,420 units · 29%</span>
+                  </div>
+                  <div class="progress-track"><span class="progress-bar" style="width: 72%"></span></div>
+                </div>
+                <div class="mock-inv-item">
+                  <div class="mock-inv-row">
+                    <span data-i18n="si_cat2">Smartphones &amp; Devices</span>
+                    <span class="mono tabular-nums">68 units · 44% value</span>
+                  </div>
+                  <div class="progress-track"><span class="progress-bar" style="width: 86%"></span></div>
+                </div>
+                <div class="mock-inv-item">
+                  <div class="mock-inv-row">
+                    <span data-i18n="si_cat3">Headphones &amp; Audio</span>
+                    <span class="mono tabular-nums">245 units · 16%</span>
+                  </div>
+                  <div class="progress-track"><span class="progress-bar" style="width: 54%"></span></div>
+                </div>
+                <div class="mock-inv-item">
+                  <div class="mock-inv-row">
+                    <span data-i18n="si_cat4">Cables &amp; Accessories</span>
+                    <span class="mono tabular-nums">3,127 units · 11%</span>
+                  </div>
+                  <div class="progress-track"><span class="progress-bar" style="width: 48%"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7C. PRODUCT INTELLIGENCE -->
+      <section class="section reveal" id="product-intelligence">
+        <div class="container">
+          <div class="section-header preview-header-row">
+            <div>
+              <p class="section-kicker" data-i18n="pi_kicker">Product Intelligence · DEMO DATA</p>
+              <h2 class="section-title" data-i18n="pi_title">
+                Smart Product Visibility &amp; Reorder Warnings
+              </h2>
+              <p class="section-subtitle" data-i18n="pi_subtitle">
+                Sample electronics inventory cards demonstrating how BYAPARSUTRA highlights selling prices, stock counts, and low-stock risks (all values are DEMO DATA).
+              </p>
+            </div>
+
+            <div class="preview-tabs" role="group" aria-label="Filter demo products">
+              <button type="button" class="preview-tab is-active" data-product-filter="all" data-i18n="pi_f_all">
+                All Demo Items
+              </button>
+              <button type="button" class="preview-tab" data-product-filter="ok" data-i18n="pi_f_ok">
+                In Stock
+              </button>
+              <button type="button" class="preview-tab" data-product-filter="low" data-i18n="pi_f_low">
+                Low Stock Warning
+              </button>
+            </div>
+          </div>
+
+          <div class="pi-grid" id="product-intelligence-grid">
+            <article class="pi-card" data-stock-state="ok">
+              <div class="pi-media">
+                <img
+                  src="./assets/images/product-smartphone.jpg"
+                  alt="Sample smartphone product for BYAPARSUTRA demo catalog"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="pi-body">
+                <p class="pi-meta-line" data-i18n="pi_demo_meta_phone">DEMO DATA · Smartphones</p>
+                <h3 class="pi-title" data-i18n="pi_p1_name">Pro X 5G Smartphone (128GB)</h3>
+                <div class="pi-stats">
+                  <div>
+                    <span class="pi-stat-lbl" data-i18n="pi_price_lbl">Selling Price</span>
+                    <strong class="mono tabular-nums">NPR 48,500</strong>
+                  </div>
+                  <div>
+                    <span class="pi-stat-lbl" data-i18n="pi_stock_lbl">Stock Qty</span>
+                    <strong class="mono tabular-nums" data-i18n="pi_p1_qty">14 units</strong>
+                  </div>
+                </div>
+                <div class="pi-status pi-status-ok">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                  <span data-i18n="pi_status_ok">In Stock · Healthy Level</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="pi-card" data-stock-state="low">
+              <div class="pi-media">
+                <img
+                  src="./assets/images/product-charger.jpg"
+                  alt="Sample 65W USB-C fast charger for BYAPARSUTRA demo catalog"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="pi-body">
+                <p class="pi-meta-line" data-i18n="pi_demo_meta_charger">DEMO DATA · Chargers</p>
+                <h3 class="pi-title" data-i18n="pi_p2_name">65W GaN USB-C Fast Charger</h3>
+                <div class="pi-stats">
+                  <div>
+                    <span class="pi-stat-lbl" data-i18n="pi_price_lbl">Selling Price</span>
+                    <strong class="mono tabular-nums">NPR 2,450</strong>
+                  </div>
+                  <div>
+                    <span class="pi-stat-lbl" data-i18n="pi_stock_lbl">Stock Qty</span>
+                    <strong class="mono tabular-nums low-stock-text" data-i18n="pi_p2_qty">4 units</strong>
+                  </div>
+                </div>
+                <div class="pi-status pi-status-low">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                    <path d="M12 9v4"></path>
+                    <path d="M12 17h.01"></path>
+                  </svg>
+                  <span data-i18n="pi_status_low">Low Stock Warning · Reorder Soon</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="pi-card" data-stock-state="ok">
+              <div class="pi-media">
+                <img
+                  src="./assets/images/product-headphones.jpg"
+                  alt="Sample studio wireless headphones for BYAPARSUTRA demo catalog"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="pi-body">
+                <p class="pi-meta-line" data-i18n="pi_demo_meta_audio">DEMO DATA · Headphones</p>
+                <h3 class="pi-title" data-i18n="pi_p3_name">Studio Wireless ANC Headphones</h3>
+                <div class="pi-stats">
+                  <div>
+                    <span class="pi-stat-lbl" data-i18n="pi_price_lbl">Selling Price</span>
+                    <strong class="mono tabular-nums">NPR 6,800</strong>
+                  </div>
+                  <div>
+                    <span class="pi-stat-lbl" data-i18n="pi_stock_lbl">Stock Qty</span>
+                    <strong class="mono tabular-nums" data-i18n="pi_p3_qty">22 units</strong>
+                  </div>
+                </div>
+                <div class="pi-status pi-status-ok">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                  <span data-i18n="pi_status_ok">In Stock · Healthy Level</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="pi-card" data-stock-state="low">
+              <div class="pi-media">
+                <img
+                  src="./assets/images/product-accessories.jpg"
+                  alt="Sample power bank and USB-C hub accessories for BYAPARSUTRA demo catalog"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="pi-body">
+                <p class="pi-meta-line" data-i18n="pi_demo_meta_acc">DEMO DATA · Accessories</p>
+                <h3 class="pi-title" data-i18n="pi_p4_name">10000mAh Power Bank &amp; Hub Kit</h3>
+                <div class="pi-stats">
+                  <div>
+                    <span class="pi-stat-lbl" data-i18n="pi_price_lbl">Selling Price</span>
+                    <strong class="mono tabular-nums">NPR 4,200</strong>
+                  </div>
+                  <div>
+                    <span class="pi-stat-lbl" data-i18n="pi_stock_lbl">Stock Qty</span>
+                    <strong class="mono tabular-nums low-stock-text" data-i18n="pi_p4_qty">5 units</strong>
+                  </div>
+                </div>
+                <div class="pi-status pi-status-low">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                    <path d="M12 9v4"></path>
+                    <path d="M12 17h.01"></path>
+                  </svg>
+                  <span data-i18n="pi_status_low">Low Stock Warning · Reorder Soon</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7D. CREDIT AND FINANCE AI -->
+      <section class="section section-alt reveal" id="credit-finance-ai">
+        <div class="container">
+          <div class="section-header preview-header-row">
+            <div>
+              <p class="section-kicker" data-i18n="cf_kicker">Credit &amp; Finance AI · DEMO Preview</p>
+              <h2 class="section-title" data-i18n="cf_title">
+                Intelligent Udhaar, Supplier Dues &amp; Profit Tracking
+              </h2>
+              <p class="section-subtitle" data-i18n="cf_subtitle">
+                Planned AI finance summaries across customer credit balances, supplier payables, payment history, and monthly profitability (fictional demonstration figures).
+              </p>
+            </div>
+
+            <div class="preview-tabs" role="tablist" aria-label="Credit and Finance AI Views">
+              <button type="button" role="tab" class="preview-tab is-active" aria-selected="true" data-finance-tab="customer" data-i18n="cf_t1">
+                Customer Credit
+              </button>
+              <button type="button" role="tab" class="preview-tab" aria-selected="false" data-finance-tab="supplier" data-i18n="cf_t2">
+                Supplier Dues
+              </button>
+              <button type="button" role="tab" class="preview-tab" aria-selected="false" data-finance-tab="history" data-i18n="cf_t3">
+                Payment History
+              </button>
+              <button type="button" role="tab" class="preview-tab" aria-selected="false" data-finance-tab="analysis" data-i18n="cf_t4">
+                Sales &amp; Profit Analysis
+              </button>
+            </div>
+          </div>
+
+          <div class="cf-panel-card" aria-live="polite">
+            <div class="cf-panel is-active" id="cf-panel-customer" role="tabpanel">
+              <div class="panel-top-row">
+                <div>
+                  <h3 class="panel-heading" data-i18n="cf_p1_h">Customer Outstanding Balances (DEMO)</h3>
+                  <p class="panel-caption" data-i18n="cf_p1_c">Sample AI summary highlighting overdue udhaar reminders</p>
+                </div>
+                <span class="panel-period mono tabular-nums" data-i18n="cf_p1_total">Total: NPR 4,12,000</span>
+              </div>
+              <div class="mock-table-scroll">
+                <table class="mock-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="cf_col_party">Customer / Party</th>
+                      <th data-i18n="cf_col_aging">Aging</th>
+                      <th data-i18n="cf_col_note">AI Reminder Note</th>
+                      <th class="text-right" data-i18n="cf_col_bal">Outstanding</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Patan Wholesale Mart</td>
+                      <td class="tabular-nums">12 days</td>
+                      <td data-i18n="cf_r1_note">Within 15-day credit cycle</td>
+                      <td class="text-right mono tabular-nums">NPR 1,45,000</td>
+                    </tr>
+                    <tr>
+                      <td>Surkhet Mobile House</td>
+                      <td class="tabular-nums low-stock-text">34 days</td>
+                      <td class="low-stock-text" data-i18n="cf_r2_note">Follow-up suggested (30+ days)</td>
+                      <td class="text-right mono tabular-nums">NPR 96,500</td>
+                    </tr>
+                    <tr>
+                      <td>Nabin Electronics</td>
+                      <td class="tabular-nums">7 days</td>
+                      <td data-i18n="cf_r3_note">Partial settlement received</td>
+                      <td class="text-right mono tabular-nums">NPR 62,500</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="cf-panel" id="cf-panel-supplier" role="tabpanel" hidden>
+              <div class="panel-top-row">
+                <div>
+                  <h3 class="panel-heading" data-i18n="cf_p2_h">Supplier Payment Dues (DEMO)</h3>
+                  <p class="panel-caption" data-i18n="cf_p2_c">Upcoming distributor payables and invoice schedules</p>
+                </div>
+                <span class="panel-period mono tabular-nums" data-i18n="cf_p2_total">Total Due: NPR 2,85,000</span>
+              </div>
+              <div class="mock-table-scroll">
+                <table class="mock-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="cf_col_sup">Supplier</th>
+                      <th data-i18n="cf_col_bill">Purchase Ref</th>
+                      <th data-i18n="cf_col_due">Due Window</th>
+                      <th class="text-right" data-i18n="cf_col_amt">Payable</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Himalayan Tech Distributors</td>
+                      <td class="mono tabular-nums">PUR-882</td>
+                      <td class="low-stock-text" data-i18n="cf_s1_due">Due in 3 days</td>
+                      <td class="text-right mono tabular-nums">NPR 1,65,000</td>
+                    </tr>
+                    <tr>
+                      <td>Lumbini Accessories Supply</td>
+                      <td class="mono tabular-nums">PUR-874</td>
+                      <td data-i18n="cf_s2_due">Due in 11 days</td>
+                      <td class="text-right mono tabular-nums">NPR 78,000</td>
+                    </tr>
+                    <tr>
+                      <td>Everest Power Systems</td>
+                      <td class="mono tabular-nums">PUR-869</td>
+                      <td data-i18n="cf_s3_due">Scheduled</td>
+                      <td class="text-right mono tabular-nums">NPR 42,000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="cf-panel" id="cf-panel-history" role="tabpanel" hidden>
+              <div class="panel-top-row">
+                <div>
+                  <h3 class="panel-heading" data-i18n="cf_p3_h">Recent Payment History (DEMO)</h3>
+                  <p class="panel-caption" data-i18n="cf_p3_c">Sample cash, QR, and bank transfer settlements</p>
+                </div>
+                <span class="panel-period" data-i18n="cf_p3_tag">Fictional Ledger Log</span>
+              </div>
+              <div class="mock-table-scroll">
+                <table class="mock-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="cf_col_ref">Receipt</th>
+                      <th data-i18n="cf_col_party">Party</th>
+                      <th data-i18n="cf_col_method">Channel</th>
+                      <th class="text-right" data-i18n="cf_col_amt">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono tabular-nums">PMT-410</td>
+                      <td>Nabin Electronics</td>
+                      <td data-i18n="cf_h1_ch">Received · Bank QR</td>
+                      <td class="text-right mono tabular-nums positive-text">+ NPR 35,000</td>
+                    </tr>
+                    <tr>
+                      <td class="mono tabular-nums">PMT-409</td>
+                      <td>Himalayan Tech Distributors</td>
+                      <td data-i18n="cf_h2_ch">Paid · ConnectIPS</td>
+                      <td class="text-right mono tabular-nums">- NPR 90,000</td>
+                    </tr>
+                    <tr>
+                      <td class="mono tabular-nums">PMT-408</td>
+                      <td>Patan Wholesale Mart</td>
+                      <td data-i18n="cf_h3_ch">Received · Cash</td>
+                      <td class="text-right mono tabular-nums positive-text">+ NPR 50,000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="cf-panel" id="cf-panel-analysis" role="tabpanel" hidden>
+              <div class="panel-top-row">
+                <div>
+                  <h3 class="panel-heading" data-i18n="cf_p4_h">Monthly Sales &amp; Profit Analysis (DEMO)</h3>
+                  <p class="panel-caption" data-i18n="cf_p4_c">Planned AI financial summary comparing monthly revenue and gross margin</p>
+                </div>
+                <span class="panel-period mono tabular-nums" data-i18n="cf_p4_tag">Margin: 18.4% (Demo)</span>
+              </div>
+              <div class="cf-analysis-grid">
+                <div class="cf-stat-box">
+                  <span data-i18n="cf_a1_lbl">Monthly Sales (Demo)</span>
+                  <strong class="mono tabular-nums">NPR 34,82,900</strong>
+                  <span class="cf-stat-sub" data-i18n="cf_a1_sub">+9.6% vs prior demo month</span>
+                </div>
+                <div class="cf-stat-box">
+                  <span data-i18n="cf_a2_lbl">Purchase Cost (Demo)</span>
+                  <strong class="mono tabular-nums">NPR 28,42,050</strong>
+                  <span class="cf-stat-sub" data-i18n="cf_a2_sub">81.6% cost of goods</span>
+                </div>
+                <div class="cf-stat-box">
+                  <span data-i18n="cf_a3_lbl">Estimated Gross Profit (Demo)</span>
+                  <strong class="mono tabular-nums positive-text">NPR 6,40,850</strong>
+                  <span class="cf-stat-sub" data-i18n="cf_a3_sub">Top contributor: Smartphones &amp; Chargers</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7E. NEPAL BUSINESS KNOWLEDGE CENTER -->
+      <section class="section reveal" id="knowledge-center">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker" data-i18n="kc_kicker">Official Portal Directory · Nepal</p>
+            <h2 class="section-title" data-i18n="kc_title">
+              Nepal Business Knowledge Center
+            </h2>
+            <p class="section-subtitle" data-i18n="kc_subtitle">
+              Direct links to official Government of Nepal and Nepal Rastra Bank portals for tax, registration, labour, customs, and regulatory guidance. We link directly to primary sources rather than inventing rules or rates.
+            </p>
+          </div>
+
+          <div class="kc-grid">
+            <article class="kc-card">
+              <span class="kc-cat" data-i18n="kc_src_ird">Inland Revenue Department · ird.gov.np</span>
+              <h3 class="kc-title" data-i18n="kc_1_t">PAN and VAT</h3>
+              <p class="kc-desc" data-i18n="kc_1_d">Official portal for Permanent Account Number (PAN), Value Added Tax registration, e-filing, and taxpayer notices.</p>
+              <a href="https://www.ird.gov.np" target="_blank" rel="noopener noreferrer" class="kc-link" data-i18n="kc_visit">Visit Official Source ↗</a>
+            </article>
+
+            <article class="kc-card">
+              <span class="kc-cat" data-i18n="kc_src_ird">Inland Revenue Department · ird.gov.np</span>
+              <h3 class="kc-title" data-i18n="kc_2_t">Income Tax</h3>
+              <p class="kc-desc" data-i18n="kc_2_d">Access official income tax acts, annual finance act provisions, and official return filing portals.</p>
+              <a href="https://www.ird.gov.np" target="_blank" rel="noopener noreferrer" class="kc-link" data-i18n="kc_visit">Visit Official Source ↗</a>
+            </article>
+
+            <article class="kc-card">
+              <span class="kc-cat" data-i18n="kc_src_ocr">Company Registrar · ocr.gov.np</span>
+              <h3 class="kc-title" data-i18n="kc_3_t">Business Registration</h3>
+              <p class="kc-desc" data-i18n="kc_3_d">Official portal of the Office of the Company Registrar for company incorporation, updates, and statutory filings.</p>
+              <a href="https://www.ocr.gov.np" target="_blank" rel="noopener noreferrer" class="kc-link" data-i18n="kc_visit">Visit Official Source ↗</a>
+            </article>
+
+            <article class="kc-card">
+              <span class="kc-cat" data-i18n="kc_src_moless">Ministry of Labour · moless.gov.np</span>
+              <h3 class="kc-title" data-i18n="kc_4_t">Labour Law</h3>
+              <p class="kc-desc" data-i18n="kc_4_d">Ministry of Labour, Employment and Social Security notices on labour policies, workplace standards, and social security.</p>
+              <a href="https://www.moless.gov.np" target="_blank" rel="noopener noreferrer" class="kc-link" data-i18n="kc_visit">Visit Official Source ↗</a>
+            </article>
+
+            <article class="kc-card">
+              <span class="kc-cat" data-i18n="kc_src_nrb">Nepal Rastra Bank · nrb.org.np</span>
+              <h3 class="kc-title" data-i18n="kc_5_t">Banking Regulations</h3>
+              <p class="kc-desc" data-i18n="kc_5_d">Central bank directives, digital payment circulars, foreign exchange notices, and monetary policy publications.</p>
+              <a href="https://www.nrb.org.np" target="_blank" rel="noopener noreferrer" class="kc-link" data-i18n="kc_visit">Visit Official Source ↗</a>
+            </article>
+
+            <article class="kc-card">
+              <span class="kc-cat" data-i18n="kc_src_cust">Dept. of Customs · customs.gov.np</span>
+              <h3 class="kc-title" data-i18n="kc_6_t">Import and Export</h3>
+              <p class="kc-desc" data-i18n="kc_6_d">Official customs tariff schedules, Harmonized System codes, import/export procedures, and border notices.</p>
+              <a href="https://www.customs.gov.np" target="_blank" rel="noopener noreferrer" class="kc-link" data-i18n="kc_visit">Visit Official Source ↗</a>
+            </article>
+
+            <article class="kc-card">
+              <span class="kc-cat" data-i18n="kc_src_doc">Dept. of Commerce · doc.gov.np</span>
+              <h3 class="kc-title" data-i18n="kc_7_t">Consumer Protection</h3>
+              <p class="kc-desc" data-i18n="kc_7_d">Department of Commerce, Supplies and Consumer Protection guidelines on market compliance, pricing transparency, and trade.</p>
+              <a href="https://www.doc.gov.np" target="_blank" rel="noopener noreferrer" class="kc-link" data-i18n="kc_visit">Visit Official Source ↗</a>
+            </article>
+
+            <article class="kc-card">
+              <span class="kc-cat" data-i18n="kc_src_gov">Nepal Portal &amp; Gazette · nepal.gov.np</span>
+              <h3 class="kc-title" data-i18n="kc_8_t">Government Notices</h3>
+              <p class="kc-desc" data-i18n="kc_8_d">Central gateway for official Government of Nepal announcements, ministries, and Nepal Gazette publications.</p>
+              <a href="https://nepal.gov.np" target="_blank" rel="noopener noreferrer" class="kc-link" data-i18n="kc_visit">Visit Official Source ↗</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7F. NEPAL BUSINESS NEWS & OFFICIAL UPDATES DIRECTORY -->
+      <section class="section section-alt reveal" id="business-news">
+        <div class="container">
+          <div class="section-header preview-header-row">
+            <div>
+              <p class="section-kicker" data-i18n="bn_kicker">Official Source Directory · Static Preview</p>
+              <h2 class="section-title" data-i18n="bn_title">
+                Nepal Business News &amp; Official Circulars
+              </h2>
+              <p class="section-subtitle" data-i18n="bn_subtitle">
+                Live news feeds are not connected in this static homepage. Filter verified official government portals below to check current circulars and public notices directly.
+              </p>
+            </div>
+
+            <div class="preview-tabs" role="group" aria-label="Filter official business news sources">
+              <button type="button" class="preview-tab is-active" data-news-filter="all" data-i18n="bn_f_all">All</button>
+              <button type="button" class="preview-tab" data-news-filter="tax" data-i18n="bn_f_tax">Tax &amp; Fiscal</button>
+              <button type="button" class="preview-tab" data-news-filter="banking" data-i18n="bn_f_bank">Banking</button>
+              <button type="button" class="preview-tab" data-news-filter="trade" data-i18n="bn_f_trade">Trade &amp; Customs</button>
+              <button type="button" class="preview-tab" data-news-filter="registration" data-i18n="bn_f_reg">Registration &amp; Labour</button>
+            </div>
+          </div>
+
+          <div class="bn-grid" id="business-news-grid">
+            <article class="bn-card" data-news-cat="tax">
+              <div class="bn-meta">
+                <span data-i18n="bn_cat_tax">Tax &amp; Fiscal</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="bn_live_note">Official Directory (Check live portal)</span>
+              </div>
+              <h3 class="bn-title" data-i18n="bn_1_t">Inland Revenue Department — Public Tax Notices &amp; Circulars</h3>
+              <p class="bn-desc" data-i18n="bn_1_d">Verify official announcements on PAN, VAT filing schedules, income tax circulars, and taxpayer advisories.</p>
+              <div class="bn-footer">
+                <span class="bn-source">ird.gov.np</span>
+                <a href="https://www.ird.gov.np" target="_blank" rel="noopener noreferrer" class="kc-link" data-i18n="bn_read_more">Read More ↗</a>
+              </div>
+            </article>
+
+            <article class="bn-card" data-news-cat="banking">
+              <div class="bn-meta">
+                <span data-i18n="bn_cat_bank">Banking</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="bn_live_note">Official Directory (Check live portal)</span>
+              </div>
+              <h3 class="bn-title" data-i18n="bn_2_t">Nepal Rastra Bank — Monetary Policy, FX &amp; Payment Circulars</h3>
+              <p class="bn-desc" data-i18n="bn_2_d">Review central bank notices covering QR/digital payments, SME credit guidelines, and daily exchange rates.</p>
+              <div class="bn-footer">
+                <span class="bn-source">nrb.org.np</span>
+                <a href="https://www.nrb.org.np" target="_blank" rel="noopener noreferrer" class="kc-link" data-i18n="bn_read_more">Read More ↗</a>
+              </div>
+            </article>
+
+            <article class="bn-card" data-news-cat="tax">
+              <div class="bn-meta">
+                <span data-i18n="bn_cat_tax">Tax &amp; Fiscal</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="bn_live_note">Official Directory (Check live portal)</span>
+              </div>
+              <h3 class="bn-title" data-i18n="bn_3_t">Ministry of Finance — Budget &amp; Fiscal Policy Updates</h3>
+              <p class="bn-desc" data-i18n="bn_3_d">Access official federal budget speeches, economic surveys, and Ministry of Finance press releases.</p>
+              <div class="bn-footer">
+                <span class="bn-source">mof.gov.np</span>
+                <a href="https://www.mof.gov.np" target="_blank" rel="noopener noreferrer" class="kc-link" data-i18n="bn_read_more">Read More ↗</a>
+              </div>
+            </article>
+
+            <article class="bn-card" data-news-cat="trade">
+              <div class="bn-meta">
+                <span data-i18n="bn_cat_trade">Trade &amp; Customs</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="bn_live_note">Official Directory (Check live portal)</span>
+              </div>
+              <h3 class="bn-title" data-i18n="bn_4_t">Department of Customs — Trade &amp; Tariff Circulars</h3>
+              <p class="bn-desc" data-i18n="bn_4_d">Official border customs updates, import/export documentation circulars, and customs tariff publications.</p>
+              <div class="bn-footer">
+                <span class="bn-source">customs.gov.np</span>
+                <a href="https://www.customs.gov.np" target="_blank" rel="noopener noreferrer" class="kc-link" data-i18n="bn_read_more">Read More ↗</a>
+              </div>
+            </article>
+
+            <article class="bn-card" data-news-cat="trade">
+              <div class="bn-meta">
+                <span data-i18n="bn_cat_trade">Trade &amp; Customs</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="bn_live_note">Official Directory (Check live portal)</span>
+              </div>
+              <h3 class="bn-title" data-i18n="bn_5_t">Department of Commerce — Market &amp; Consumer Notices</h3>
+              <p class="bn-desc" data-i18n="bn_5_d">Public notices regarding retail compliance, invoicing rules, and consumer protection updates.</p>
+              <div class="bn-footer">
+                <span class="bn-source">doc.gov.np</span>
+                <a href="https://www.doc.gov.np" target="_blank" rel="noopener noreferrer" class="kc-link" data-i18n="bn_read_more">Read More ↗</a>
+              </div>
+            </article>
+
+            <article class="bn-card" data-news-cat="registration">
+              <div class="bn-meta">
+                <span data-i18n="bn_cat_reg">Registration &amp; Labour</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="bn_live_note">Official Directory (Check live portal)</span>
+              </div>
+              <h3 class="bn-title" data-i18n="bn_6_t">OCR, MoLESS &amp; Nepal Gazette — Statutory Announcements</h3>
+              <p class="bn-desc" data-i18n="bn_6_d">Check corporate registration announcements (ocr.gov.np) and official Nepal Gazette releases (dop.gov.np).</p>
+              <div class="bn-footer">
+                <span class="bn-source">ocr.gov.np · dop.gov.np</span>
+                <a href="https://www.ocr.gov.np" target="_blank" rel="noopener noreferrer" class="kc-link" data-i18n="bn_read_more">Read More ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. WHY BYAPARSUTRA? -->
+      <section class="section reveal" id="why">
+        <div class="container">
+          <div class="why-layout">
+            <div class="why-intro">
+              <p class="section-kicker" data-i18n="why_kicker">Why BYAPARSUTRA</p>
+              <h2 class="section-title" data-i18n="why_title">
+                Built around how Nepalese businesses actually work
+              </h2>
+              <p class="section-subtitle" data-i18n="why_subtitle">
+                Replace scattered notebooks, spreadsheets, and guesswork with structured workflows your whole team can learn in minutes.
+              </p>
+            </div>
+
+            <div class="why-grid">
+              <div class="why-item">
+                <span class="why-index tabular-nums">01</span>
+                <h3 class="why-item-title" data-i18n="why_1_title">Easy Business Management</h3>
+                <p class="why-item-desc" data-i18n="why_1_desc">Clean workflows without confusing clutter, so owners and counter staff work comfortably from day one.</p>
+              </div>
+              <div class="why-item">
+                <span class="why-index tabular-nums">02</span>
+                <h3 class="why-item-title" data-i18n="why_2_title">Organized Records</h3>
+                <p class="why-item-desc" data-i18n="why_2_desc">Every bill, supplier purchase, credit entry, and warranty serial stays searchable in one place.</p>
+              </div>
+              <div class="why-item">
+                <span class="why-index tabular-nums">03</span>
+                <h3 class="why-item-title" data-i18n="why_3_title">Faster Billing</h3>
+                <p class="why-item-desc" data-i18n="why_3_desc">Scan barcodes, select items rapidly, and close customer checkouts even during peak shop hours.</p>
+              </div>
+              <div class="why-item">
+                <span class="why-index tabular-nums">04</span>
+                <h3 class="why-item-title" data-i18n="why_4_title">Better Stock Control</h3>
+                <p class="why-item-desc" data-i18n="why_4_desc">Know what is selling fast, what needs restocking, and what sits in each branch warehouse.</p>
+              </div>
+              <div class="why-item">
+                <span class="why-index tabular-nums">05</span>
+                <h3 class="why-item-title" data-i18n="why_5_title">Role-Based Access</h3>
+                <p class="why-item-desc" data-i18n="why_5_desc">Assign tailored permissions for cashiers, inventory clerks, and managers while protecting owner reports.</p>
+              </div>
+              <div class="why-item">
+                <span class="why-index tabular-nums">06</span>
+                <h3 class="why-item-title" data-i18n="why_6_title">Desktop and Mobile Friendly</h3>
+                <p class="why-item-desc" data-i18n="why_6_desc">Operate smoothly on counter desktops, laptops, tablets, and mobile browsers wherever you check in.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. BUSINESS SOLUTIONS -->
+      <section class="section section-alt reveal" id="solutions">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker" data-i18n="sol_kicker">Business Solutions</p>
+            <h2 class="section-title" data-i18n="sol_title">
+              Tailored for diverse trading &amp; retail models
+            </h2>
+            <p class="section-subtitle" data-i18n="sol_subtitle">
+              Whether you operate a single neighborhood counter or manage multiple wholesale depots, BYAPARSUTRA adapts cleanly to your workflow.
+            </p>
+          </div>
+
+          <div class="solutions-grid">
+            <article class="solution-card">
+              <div class="solution-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+                  <path d="M12 18h.01"></path>
+                </svg>
+              </div>
+              <h3 class="solution-title" data-i18n="sol_1_title">Electronics Shops</h3>
+              <p class="solution-desc" data-i18n="sol_1_desc">
+                Track serial numbers, IMEI or batch details, warranty durations, and fast accessory billing at the counter.
+              </p>
+            </article>
+
+            <article class="solution-card">
+              <div class="solution-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                  <path d="M3 6h18"></path>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+              </div>
+              <h3 class="solution-title" data-i18n="sol_2_title">Retail Businesses</h3>
+              <p class="solution-desc" data-i18n="sol_2_desc">
+                Speed up everyday checkout with barcode lookup, clear item pricing, and end-of-day cash reconciliation.
+              </p>
+            </article>
+
+            <article class="solution-card">
+              <div class="solution-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"></path>
+                  <path d="M6 18h12"></path>
+                  <path d="M6 14h12"></path>
+                </svg>
+              </div>
+              <h3 class="solution-title" data-i18n="sol_3_title">Wholesale Businesses</h3>
+              <p class="solution-desc" data-i18n="sol_3_desc">
+                Manage bulk purchase invoices, party-wise credit ledgers, and structured udhaar collections effortlessly.
+              </p>
+            </article>
+
+            <article class="solution-card">
+              <div class="solution-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path>
+                  <path d="M15 18H9"></path>
+                  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path>
+                  <circle cx="17" cy="18" r="2"></circle>
+                  <circle cx="7" cy="18" r="2"></circle>
+                </svg>
+              </div>
+              <h3 class="solution-title" data-i18n="sol_4_title">Distributors</h3>
+              <p class="solution-desc" data-i18n="sol_4_desc">
+                Coordinate warehouse stock across branches, monitor party dues, and review sales performance by location.
+              </p>
+            </article>
+
+            <article class="solution-card solution-card-wide">
+              <div class="solution-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v20"></path>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="solution-title" data-i18n="sol_5_title">General Trading Businesses</h3>
+                <p class="solution-desc" data-i18n="sol_5_desc">
+                  Unify purchasing, stock valuation, staff permissions, and daily sales reporting in a dependable platform built for growing trading houses across Nepal.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. ABOUT SECTION -->
+      <section class="section reveal" id="about">
+        <div class="container about-grid">
+          <div class="about-media">
+            <div class="media-frame">
+              <img
+                src="./assets/images/about-nepal-retail.jpg"
+                alt="Nepalese trading and electronics shop owner managing ledger and billing on a laptop at the counter"
+                class="about-image"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+
+          <div class="about-content">
+            <p class="section-kicker" data-i18n="about_kicker">About BYAPARSUTRA</p>
+            <h2 class="section-title" data-i18n="about_title">
+              व्यापारलाई डिजिटल बनाउने हाम्रो उद्देश्य
+            </h2>
+            <p class="about-lead" data-i18n="about_p1">
+              BYAPARSUTRA (व्यापारसूत्र) is built with a straightforward mission: to simplify everyday business operations in Nepal through organized, dependable digital management.
+            </p>
+            <p class="about-body" data-i18n="about_p2">
+              Many local retail stores, electronics dealers, and wholesale suppliers still juggle manual bill books, scattered stock notes, and separate udhaar registers. BYAPARSUTRA brings billing, inventory, warranty records, staff roles, and multi-shop reporting together in one clear system—helping business owners make informed decisions with confidence.
+            </p>
+
+            <div class="about-pillars">
+              <div class="about-pillar">
+                <strong data-i18n="about_pil1_t">Practical Local Focus</strong>
+                <span data-i18n="about_pil1_d">Designed around Nepalese trading habits, udhaar credit flows, and multi-counter teams.</span>
+              </div>
+              <div class="about-pillar">
+                <strong data-i18n="about_pil2_t">Clarity Over Complexity</strong>
+                <span data-i18n="about_pil2_d">Clean interfaces in both Nepali and English so every team member stays aligned.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. CALL TO ACTION SECTION -->
+      <section class="cta-section reveal">
+        <div class="container">
+          <div class="cta-box">
+            <p class="cta-kicker" data-i18n="cta_kicker">आजै सुरु गर्नुहोस् · Get Started Today</p>
+            <h2 class="cta-title" data-i18n="cta_title">
+              आजै आफ्नो व्यापारलाई व्यवस्थित बनाउनुहोस्।
+            </h2>
+            <p class="cta-subtitle" data-i18n="cta_subtitle">
+              Take Your Business Management to the Next Level.
+            </p>
+            <div class="cta-actions">
+              <a
+                href="http://localhost:3001/login"
+                class="btn btn-white btn-lg"
+                data-login-link
+                data-i18n="cta_button"
+              >
+                Login to BYAPARSUTRA
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. CONTACT SECTION -->
+      <section class="section reveal" id="contact">
+        <div class="container contact-grid">
+          <div class="contact-info">
+            <p class="section-kicker" data-i18n="contact_kicker">Contact Us</p>
+            <h2 class="section-title" data-i18n="contact_title">
+              Questions about setting up BYAPARSUTRA?
+            </h2>
+            <p class="section-subtitle" data-i18n="contact_subtitle">
+              Reach out to our team for onboarding details, multi-shop setup guidance, or a walkthrough for your business.
+            </p>
+
+            <div class="contact-details-list">
+              <div class="contact-detail-item">
+                <span class="contact-detail-label" data-i18n="contact_email_lbl">Email</span>
+                <a href="mailto:contact@byaparsutra.qzz.io" class="contact-detail-val" data-contact-email>
+                  contact@byaparsutra.qzz.io
+                </a>
+              </div>
+              <div class="contact-detail-item">
+                <span class="contact-detail-label" data-i18n="contact_phone_lbl">Phone</span>
+                <a href="tel:+9779707488977" class="contact-detail-val tabular-nums" data-contact-phone>
+                  +977-9707488977
+                </a>
+              </div>
+              <div class="contact-detail-item">
+                <span class="contact-detail-label" data-i18n="contact_office_lbl">Office Location</span>
+                <span class="contact-detail-val" data-contact-address>
+                  Lekebeshi-4, Surkhet, Nepal
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="contact-name" data-i18n="form_name_lbl">Full Name</label>
+                  <input
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                    placeholder="e.g. Ramesh Adhikari"
+                    data-i18n-placeholder="form_name_ph"
+                  />
+                  <span class="field-error" id="error-name" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-business" data-i18n="form_biz_lbl">Business Name</label>
+                  <input
+                    type="text"
+                    id="contact-business"
+                    name="business"
+                    placeholder="e.g. Sagarmatha Traders"
+                    data-i18n-placeholder="form_biz_ph"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="contact-email" data-i18n="form_email_lbl">Email Address</label>
+                  <input
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                    placeholder="name@business.com"
+                    data-i18n-placeholder="form_email_ph"
+                  />
+                  <span class="field-error" id="error-email" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-phone" data-i18n="form_phone_lbl">Phone Number</label>
+                  <input
+                    type="tel"
+                    id="contact-phone"
+                    name="phone"
+                    autocomplete="tel"
+                    placeholder="+977 98XXXXXXXX"
+                    data-i18n-placeholder="form_phone_ph"
+                  />
+                  <span class="field-error" id="error-phone" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-message" data-i18n="form_msg_lbl">Message</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Tell us about your shop or business needs..."
+                  data-i18n-placeholder="form_msg_ph"
+                ></textarea>
+                <span class="field-error" id="error-message" aria-live="polite"></span>
+              </div>
+
+              <div class="form-footer">
+                <p class="form-static-note" data-i18n="form_static_note">
+                  Static preview form: validates inputs locally without sending data to a server.
+                </p>
+                <button type="submit" class="btn btn-primary" data-i18n="form_submit">
+                  Prepare Inquiry
+                </button>
+              </div>
+
+              <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 13. FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand-col">
+          <a href="#home" class="brand-lockup footer-brand">
+            <img src="./assets/logo.svg" alt="BYAPARSUTRA logo" class="brand-logo" width="30" height="30" />
+            <span class="brand-text">
+              <span class="brand-en">BYAPARSUTRA</span>
+              <span class="brand-sep" aria-hidden="true">·</span>
+              <span class="brand-ne">व्यापारसूत्र</span>
+            </span>
+          </a>
+          <p class="footer-desc" data-i18n="footer_desc">
+            व्यापार व्यवस्थापन प्रणाली — Modern, organized ERP software for sales, inventory, billing, and credit management in Nepal.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_quick">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#home" data-i18n="nav_home">Home</a></li>
+            <li><a href="#features" data-i18n="nav_features">Features</a></li>
+            <li><a href="#ai-assistant" data-i18n="footer_ai">AI Assistant Demo</a></li>
+            <li><a href="#knowledge-center" data-i18n="footer_knowledge">Nepal Knowledge Center</a></li>
+            <li><a href="#solutions" data-i18n="nav_solutions">Solutions</a></li>
+            <li><a href="#about" data-i18n="nav_about">About Us</a></li>
+            <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_modules">Key Features</h3>
+          <ul class="footer-links">
+            <li><a href="#features" data-i18n="feat_1_title">POS &amp; Billing</a></li>
+            <li><a href="#shop-intelligence" data-i18n="footer_shop_int">Shop Intelligence</a></li>
+            <li><a href="#product-intelligence" data-i18n="footer_prod_int">Product Intelligence</a></li>
+            <li><a href="#credit-finance-ai" data-i18n="footer_credit_ai">Credit &amp; Finance AI</a></li>
+            <li><a href="#business-news" data-i18n="footer_news">Official Business News</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_contact">Contact</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:contact@byaparsutra.qzz.io" data-contact-email>contact@byaparsutra.qzz.io</a></li>
+            <li><a href="tel:+9779707488977" class="tabular-nums" data-contact-phone>+977-9707488977</a></li>
+            <li><span data-contact-address>Lekebeshi-4, Surkhet, Nepal</span></li>
+            <li class="footer-login-item">
+              <a href="http://localhost:3001/login" class="footer-login-link" data-login-link data-i18n="cta_button">
+                Login to BYAPARSUTRA
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p class="copyright">
+          © <span id="copyright-year">2026</span> BYAPARSUTRA (<span data-i18n="brand_ne_name">व्यापारसूत्र</span>).
+          <span data-i18n="footer_rights">All rights reserved.</span>
+        </p>
+        <p class="footer-tagline" data-i18n="footer_tagline">व्यापार व्यवस्थापन प्रणाली</p>
+      </div>
+    </footer>
+
+    <!-- Back-to-top button -->
+    <button
+      type="button"
+      id="back-to-top"
+      class="back-to-top"
+      aria-label="Back to top"
+      hidden
+    >
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m18 15-6-6-6 6"></path>
+      </svg>
+    </button>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>

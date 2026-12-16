@@ -1,0 +1,6 @@
+{
+  "name": "BYAPARSUTRA — व्यापारसूत्र",
+  "description": "BYAPARSUTRA (व्यापारसूत्र) — Nepal-focused business management and ERP software homepage. Your Entire Business, One Smart System.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
