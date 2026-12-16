@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none" role="img" aria-label="BYAPARSUTRA Logo">
+  <rect x="2" y="2" width="36" height="36" rx="9" fill="#A72F4B"/>
+  <path d="M12.5 13.5H21.5C24.2614 13.5 26.5 15.5147 26.5 18C26.5 20.4853 24.2614 22.5 21.5 22.5H12.5V13.5Z" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M12.5 20H22.5C25.5376 20 28 22.0147 28 24.5C28 26.9853 25.5376 29 22.5 29H12.5V20Z" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M27.5 11.5L29.5 13.5L27.5 15.5" stroke="#F4D3DC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
