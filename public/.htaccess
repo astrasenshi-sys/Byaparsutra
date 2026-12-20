@@ -1,0 +1,34 @@
+AddType application/xml .xml
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  <LocationMatch "^/(api|admin|dashboard|login|app|private|inbox)(/|$|\.html$)">
+    Header set X-Robots-Tag "noindex, nofollow, noarchive"
+  </LocationMatch>
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Enforce HTTPS and apex domain (remove www) on production host
+  RewriteCond %{HTTP_HOST} ^www\.byaparsutra\.cv$ [NC]
+  RewriteRule ^(.*)$ https://byaparsutra.cv/$1 [R=301,L]
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP_HOST} ^byaparsutra\.cv$ [NC]
+  RewriteRule ^(.*)$ https://byaparsutra.cv/$1 [R=301,L]
+
+  # Redirect .html URLs to clean canonical URLs
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+pricing\.html[\s?] [NC]
+  RewriteRule ^pricing\.html$ /pricing [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+support\.html[\s?] [NC]
+  RewriteRule ^support\.html$ /support [R=301,L]
+
+  RewriteRule ^xml/?$ sitemap.xml [L,T=application/xml]
+  RewriteRule ^sitemap/?$ sitemap.xml [L,T=application/xml]
+  RewriteRule ^index/(xml|sitemap\.xml)/?$ index.xml [L,T=application/xml]
+  RewriteRule ^pricing/(xml|sitemap\.xml)/?$ pricing.xml [L,T=application/xml]
+  RewriteRule ^support/(xml|sitemap\.xml)/?$ support.xml [L,T=application/xml]
+  RewriteRule ^pricing/?$ pricing.html [L]
+  RewriteRule ^support/?$ support.html [L]
+  RewriteRule ^inbox/?$ inbox.html [L]
+</IfModule>

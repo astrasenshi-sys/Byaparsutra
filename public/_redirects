@@ -1,0 +1,11 @@
+/xml                    /sitemap.xml    200
+/sitemap                /sitemap.xml    200
+/index/xml              /index.xml      200
+/index/sitemap.xml      /index.xml      200
+/pricing/xml            /pricing.xml    200
+/pricing/sitemap.xml    /pricing.xml    200
+/support/xml            /support.xml    200
+/support/sitemap.xml    /support.xml    200
+/pricing                /pricing.html   200
+/support                /support.html   200
+/inbox                  /inbox.html     200
