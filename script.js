@@ -290,6 +290,7 @@ const TRANSLATIONS = {
     footer_rights: "All rights reserved.",
     footer_tagline: "व्यापार व्यवस्थापन प्रणाली",
     footer_ai: "AI Assistant Demo",
+    footer_pricing_sec: "Pricing & Plans",
     footer_knowledge: "Nepal Knowledge Center",
     footer_shop_int: "Shop Intelligence",
     footer_prod_int: "Product Intelligence",
@@ -488,6 +489,94 @@ const TRANSLATIONS = {
     form_ready_prefix:
       "Inquiry validated locally (this static homepage has no backend email server). You can reach out directly using the configured contact details or open your email app:",
     form_mailto_cta: "Open in Email App",
+
+    hp_pr_kicker: "Pricing & Plans",
+    hp_pr_title: "Simple, Transparent Pricing",
+    hp_pr_subtitle:
+      "Choose a plan built for your shop size and workflow. Commercial rates for paid tiers are coming soon—no hidden charges or lock-in.",
+    hp_bill_monthly: "Monthly",
+    hp_bill_yearly: "Yearly",
+    hp_bill_note_monthly: "Monthly billing view · Paid tier pricing coming soon.",
+    hp_bill_note_yearly: "Yearly billing view · Annual rates coming soon (contact sales for details).",
+
+    hp_plan_starter_name: "Starter",
+    hp_plan_starter_tag: "For single-counter retail shops",
+    hp_price_free: "FREE",
+    hp_starter_cycle_monthly: "Starter access · Single shop · Monthly view",
+    hp_starter_cycle_yearly: "Starter access · Single shop · Yearly view",
+    hp_plan_starter_desc:
+      "Essential POS billing, stock control, and daily reports to digitize everyday counter operations.",
+    hp_cta_get_started: "Get Started",
+    hp_inc_starter: "Included in Starter",
+    hp_sf_1: "Basic POS & Billing",
+    hp_sf_2: "Product & Stock Management",
+    hp_sf_3: "Basic Reports",
+    hp_sf_4: "Single Shop",
+    hp_sf_5: "Limited Staff Accounts",
+
+    hp_most_popular: "Most Popular",
+    hp_plan_biz_name: "Business",
+    hp_plan_biz_tag: "For active electronics, retail & wholesale traders",
+    hp_price_tbd: "Price TBD",
+    hp_biz_cycle_monthly: "Price Coming Soon · Monthly view",
+    hp_biz_cycle_yearly: "Price Coming Soon · Yearly view",
+    hp_plan_biz_desc:
+      "Complete inventory, barcode, serial warranty, udhaar ledgers, and planned AI business insights for growing teams.",
+    hp_cta_choose_plan: "Choose Plan",
+    hp_inc_biz: "Everything in Starter, plus",
+    hp_bf_1: "All Starter features",
+    hp_bf_2: "Advanced Inventory",
+    hp_bf_3: "Barcode Management",
+    hp_bf_4: "Warranty & Serial Number Tracking",
+    hp_bf_5: "Credit / Udhaar Management",
+    hp_bf_6: "AI Business Assistant (Planned / Demo)",
+    hp_bf_7: "Advanced Reports",
+    hp_bf_8: "Multiple Staff Accounts",
+
+    hp_plan_ent_name: "Enterprise",
+    hp_plan_ent_tag: "For multi-branch & distributor networks",
+    hp_price_custom: "Custom Pricing",
+    hp_ent_cycle_monthly: "Tailored quote · Monthly billing option",
+    hp_ent_cycle_yearly: "Tailored quote · Yearly billing option",
+    hp_plan_ent_desc:
+      "Built for multi-location trading houses, depots, and businesses needing tailored permissions and custom integrations.",
+    hp_cta_contact_sales: "Contact Sales",
+    hp_inc_ent: "Everything in Business, plus",
+    hp_ef_1: "All Business features",
+    hp_ef_2: "Multiple Shops / Branches",
+    hp_ef_3: "Advanced Permissions",
+    hp_ef_4: "Custom Reports",
+    hp_ef_5: "Priority Support",
+    hp_ef_6: "Custom Integrations",
+
+    hp_cmp_title: "Feature comparison across plans",
+    hp_full_pricing_link: "Open full Pricing page →",
+    hp_cmp_col_feat: "Capability",
+    hp_cmp_yes: "Included",
+    hp_cmp_basic: "Basic",
+    hp_cmp_multi_wh: "Multi-Branch Inventory",
+    hp_cmp_ai_row: "AI Business Assistant",
+    hp_cmp_ai_planned: "Planned / Demo",
+    hp_cmp_shops: "Shop Locations",
+    hp_cmp_staff: "Staff & Permissions",
+    hp_cmp_std: "Standard",
+
+    hp_faq_kicker: "Plan Questions",
+    hp_faq_title: "Frequently Asked Questions",
+    hp_faq_sub:
+      "Everything you need to know about switching plans, staff training, multi-shop support, and data security.",
+    hp_faq_q1: "Can I change plans?",
+    hp_faq_a1:
+      "Yes. You can start on Starter and move to Business or Enterprise as your inventory, barcode, udhaar, or branch requirements grow—without losing existing records.",
+    hp_faq_q2: "Is training available?",
+    hp_faq_a2:
+      "Yes. Guided onboarding and walkthrough training are available in both Nepali and English for shop owners, cashiers, and store managers.",
+    hp_faq_q3: "Can I use it for multiple shops?",
+    hp_faq_a3:
+      "Starter covers a single shop counter. For multiple shops, branch stock transfers, and consolidated owner reports, choose our Enterprise plan.",
+    hp_faq_q4: "Is my data secure?",
+    hp_faq_a4:
+      "Yes. Role-based permissions protect purchase costs, customer udhaar ledgers, and branch reports, and this public homepage never connects to private shop records.",
   },
 
   ne: {
@@ -757,6 +846,7 @@ const TRANSLATIONS = {
     footer_rights: "सर्वाधिकार सुरक्षित।",
     footer_tagline: "व्यापार व्यवस्थापन प्रणाली",
     footer_ai: "AI सहायक डेमो",
+    footer_pricing_sec: "मूल्य र योजनाहरू",
     footer_knowledge: "नेपाल ज्ञान केन्द्र",
     footer_shop_int: "पसल विश्लेषण (Intelligence)",
     footer_prod_int: "सामान विश्लेषण",
@@ -953,8 +1043,96 @@ const TRANSLATIONS = {
     err_phone_fmt: "कृपया मान्य फोन नम्बर लेख्नुहोस् (कम्तीमा ७ अङ्क)।",
     err_msg_req: "कृपया कम्तीमा १० अक्षरको सन्देश लेख्नुहोस्।",
     form_ready_prefix:
-      "तपाईंको विवरण स्थानीय रूपमा प्रमाणित भयो (यो स्थिर पृष्ठमा ब्याकएन्ड सर्भर छैन)। कृपया तल दिइएको इमेल वा फोनमार्फत सिधै सम्पर्क गर्नुहोस्:",
+      "तपाईंको विवरण स्थानीय रूपमा प्रमाणित भयो (यहाँ ब्याकएन्ड सर्भर छैन)। कृपया तल दिइएको इमेल वा फोनमार्फत सिधै सम्पर्क गर्नुहोस्:",
     form_mailto_cta: "इमेल एपमा खोल्नुहोस्",
+
+    hp_pr_kicker: "मूल्य र योजनाहरू",
+    hp_pr_title: "तपाईंको व्यवसायका लागि सही योजना",
+    hp_pr_subtitle:
+      "तपाईंको पसलको आकार र कार्यप्रणाली अनुसार योजना छान्नुहोस्। सशुल्क योजनाको अन्तिम मूल्य छिट्टै सार्वजनिक गरिनेछ (कुनै लुकेको शुल्क छैन)।",
+    hp_bill_monthly: "मासिक (Monthly)",
+    hp_bill_yearly: "वार्षिक (Yearly)",
+    hp_bill_note_monthly: "मासिक दृश्य · सशुल्क योजनाको मूल्य छिट्टै आउँदैछ।",
+    hp_bill_note_yearly: "वार्षिक दृश्य · वार्षिक दर छिट्टै सार्वजनिक गरिनेछ (विवरणका लागि सम्पर्क गर्नुहोस्)।",
+
+    hp_plan_starter_name: "Starter (स्टार्टर)",
+    hp_plan_starter_tag: "एकल काउन्टर खुद्रा पसलका लागि",
+    hp_price_free: "निःशुल्क (FREE)",
+    hp_starter_cycle_monthly: "सुरुवाती पहुँच · एकल पसल · मासिक दृश्य",
+    hp_starter_cycle_yearly: "सुरुवाती पहुँच · एकल पसल · वार्षिक दृश्य",
+    hp_plan_starter_desc:
+      "दैनिक काउन्टर बिलिङ, आधारभूत स्टक नियन्त्रण र सामान्य व्यापार प्रतिवेदनका लागि उपयुक्त।",
+    hp_cta_get_started: "सुरु गर्नुहोस्",
+    hp_inc_starter: "Starter मा समावेश सुविधाहरू",
+    hp_sf_1: "आधारभूत पीओएस र बिलिङ (Basic POS)",
+    hp_sf_2: "सामान र स्टक व्यवस्थापन",
+    hp_sf_3: "आधारभूत प्रतिवेदन (Basic Reports)",
+    hp_sf_4: "एकल पसल (Single Shop)",
+    hp_sf_5: "सीमित कर्मचारी खाता",
+
+    hp_most_popular: "सर्वाधिक लोकप्रिय",
+    hp_plan_biz_name: "Business (बिजनेस)",
+    hp_plan_biz_tag: "सक्रिय इलेक्ट्रोनिक्स, खुद्रा र थोक व्यापारीका लागि",
+    hp_price_tbd: "मूल्य TBD",
+    hp_biz_cycle_monthly: "मूल्य छिट्टै आउँदैछ · मासिक दृश्य",
+    hp_biz_cycle_yearly: "मूल्य छिट्टै आउँदैछ · वार्षिक दृश्य",
+    hp_plan_biz_desc:
+      "उन्नत स्टक, बारकोड, वारेन्टी सिरियल नम्बर, उधारो खाता र योजनाबद्ध AI व्यापार सहायक सहितको पूर्ण समाधान।",
+    hp_cta_choose_plan: "योजना छान्नुहोस्",
+    hp_inc_biz: "Starter का सबै सुविधा सहित",
+    hp_bf_1: "Starter का सबै सुविधाहरू",
+    hp_bf_2: "उन्नत स्टक व्यवस्थापन",
+    hp_bf_3: "बारकोड व्यवस्थापन",
+    hp_bf_4: "वारेन्टी र सिरियल नम्बर ट्र्याकिङ",
+    hp_bf_5: "उधारो र खाता व्यवस्थापन",
+    hp_bf_6: "AI व्यापार सहायक (योजनाबद्ध / Demo)",
+    hp_bf_7: "उन्नत प्रतिवेदन (Advanced Reports)",
+    hp_bf_8: "बहु-कर्मचारी खाताहरू",
+
+    hp_plan_ent_name: "Enterprise (इन्टरप्राइज)",
+    hp_plan_ent_tag: "बहु-शाखा र वितरक सञ्जालका लागि",
+    hp_price_custom: "आवश्यकता अनुसार",
+    hp_ent_cycle_monthly: "अनुकूलित कोटेशन · मासिक विकल्प",
+    hp_ent_cycle_yearly: "अनुकूलित कोटेशन · वार्षिक विकल्प",
+    hp_plan_ent_desc:
+      "धेरै शाखा, गोदाम, विशेष अनुमति र अनुकूलित इन्टिग्रेसन आवश्यक पर्ने व्यावसायिक संस्थाका लागि।",
+    hp_cta_contact_sales: "सेल्ससँग सम्पर्क गर्नुहोस्",
+    hp_inc_ent: "Business का सबै सुविधा सहित",
+    hp_ef_1: "Business का सबै सुविधाहरू",
+    hp_ef_2: "धेरै पसल / शाखाहरू (Multiple Branches)",
+    hp_ef_3: "उन्नत पहुँच अनुमति (Advanced Permissions)",
+    hp_ef_4: "अनुकूलित प्रतिवेदन (Custom Reports)",
+    hp_ef_5: "प्राथमिकता सहयोग (Priority Support)",
+    hp_ef_6: "कस्टम इन्टिग्रेसन",
+
+    hp_cmp_title: "योजना अनुसार सुविधा तुलना",
+    hp_full_pricing_link: "पूर्ण Pricing पृष्ठ खोल्नुहोस् →",
+    hp_cmp_col_feat: "सुविधा / क्षमता",
+    hp_cmp_yes: "समावेश",
+    hp_cmp_basic: "आधारभूत",
+    hp_cmp_multi_wh: "बहु-शाखा स्टक",
+    hp_cmp_ai_row: "AI व्यापार सहायक",
+    hp_cmp_ai_planned: "योजनाबद्ध / Demo",
+    hp_cmp_shops: "पसल स्थान संख्या",
+    hp_cmp_staff: "कर्मचारी र अनुमति",
+    hp_cmp_std: "सामान्य",
+
+    hp_faq_kicker: "योजना सम्बन्धी प्रश्नहरू",
+    hp_faq_title: "बारम्बार सोधिने प्रश्नहरू",
+    hp_faq_sub:
+      "योजना परिवर्तन, तालिम, बहु-शाखा प्रयोग र डेटा सुरक्षाबारे स्पष्ट जानकारी।",
+    hp_faq_q1: "के म योजना परिवर्तन गर्न सक्छु?",
+    hp_faq_a1:
+      "सक्नुहुन्छ। तपाईं Starter बाट सुरु गरी व्यापार विस्तारसँगै बिना डेटा हानि Business वा Enterprise योजनामा स्तरोन्नति गर्न सक्नुहुन्छ।",
+    hp_faq_q2: "के प्रणाली प्रयोगका लागि तालिम उपलब्ध छ?",
+    hp_faq_a2:
+      "छ। पसल सञ्चालक, क्यासियर र स्टोर म्यानेजरका लागि नेपाली र अङ्ग्रेजी दुवैमा मार्गदर्शन तथा तालिम उपलब्ध छ।",
+    hp_faq_q3: "के म धेरै पसलहरूको लागि प्रयोग गर्न सक्छु?",
+    hp_faq_a3:
+      "Starter ले एकल पसल समेट्छ। धेरै शाखा, गोदाम स्टक ट्रान्सफर र एकीकृत सञ्चालक प्रतिवेदनका लागि Enterprise योजना छान्नुहोस्।",
+    hp_faq_q4: "के मेरो व्यापारिक डेटा सुरक्षित छ?",
+    hp_faq_a4:
+      "छ। भूमिका-आधारित अनुमतिले खरिद लागत, ग्राहक उधारो खाता र शाखा रिपोर्ट सुरक्षित राख्छ, र यो सार्वजनिक गृहपृष्ठले निजी पसल रेकर्ड देखाउँदैन।",
   },
 };
 
@@ -1172,6 +1350,32 @@ function matchesFilterCategory(itemCategory, activeFilter) {
   return itemCategory === activeFilter;
 }
 
+function getHomepagePricingCopy(cycle, lang = "en") {
+  const normalizedCycle = cycle === "yearly" ? "yearly" : "monthly";
+  return {
+    cycle: normalizedCycle,
+    billingNote: getTranslation(
+      lang,
+      normalizedCycle === "yearly" ? "hp_bill_note_yearly" : "hp_bill_note_monthly"
+    ),
+    starterPrice: getTranslation(lang, "hp_price_free"),
+    starterCycle: getTranslation(
+      lang,
+      normalizedCycle === "yearly" ? "hp_starter_cycle_yearly" : "hp_starter_cycle_monthly"
+    ),
+    businessPrice: getTranslation(lang, "hp_price_tbd"),
+    businessCycle: getTranslation(
+      lang,
+      normalizedCycle === "yearly" ? "hp_biz_cycle_yearly" : "hp_biz_cycle_monthly"
+    ),
+    enterprisePrice: getTranslation(lang, "hp_price_custom"),
+    enterpriseCycle: getTranslation(
+      lang,
+      normalizedCycle === "yearly" ? "hp_ent_cycle_yearly" : "hp_ent_cycle_monthly"
+    ),
+  };
+}
+
 /* ==========================================================================
    4. DOM INITIALIZATION & INTERACTIONS
    ========================================================================== */
@@ -1256,6 +1460,9 @@ if (typeof document !== "undefined") {
       if (typeof renderActiveAiQuestion === "function") {
         renderActiveAiQuestion();
       }
+      if (typeof renderHomepagePricing === "function") {
+        renderHomepagePricing();
+      }
 
       try {
         localStorage.setItem("byaparsutra_lang", currentLang);
@@ -1291,6 +1498,34 @@ if (typeof document !== "undefined") {
         cell.appendChild(lbl);
         cell.appendChild(val);
         metricsEl.appendChild(cell);
+      });
+    }
+
+    let activeHpBillingCycle = "monthly";
+    const hpBillingBtns = Array.from(document.querySelectorAll("[data-hp-billing]"));
+
+    function renderHomepagePricing() {
+      const copy = getHomepagePricingCopy(activeHpBillingCycle, currentLang);
+      const noteEl = document.getElementById("hp-billing-note");
+      const starterPriceEl = document.getElementById("hp-price-starter");
+      const starterCycleEl = document.getElementById("hp-cycle-starter");
+      const bizPriceEl = document.getElementById("hp-price-business");
+      const bizCycleEl = document.getElementById("hp-cycle-business");
+      const entPriceEl = document.getElementById("hp-price-enterprise");
+      const entCycleEl = document.getElementById("hp-cycle-enterprise");
+
+      if (noteEl) noteEl.textContent = copy.billingNote;
+      if (starterPriceEl) starterPriceEl.textContent = copy.starterPrice;
+      if (starterCycleEl) starterCycleEl.textContent = copy.starterCycle;
+      if (bizPriceEl) bizPriceEl.textContent = copy.businessPrice;
+      if (bizCycleEl) bizCycleEl.textContent = copy.businessCycle;
+      if (entPriceEl) entPriceEl.textContent = copy.enterprisePrice;
+      if (entCycleEl) entCycleEl.textContent = copy.enterpriseCycle;
+
+      hpBillingBtns.forEach((btn) => {
+        const isMatch = btn.getAttribute("data-hp-billing") === copy.cycle;
+        btn.classList.toggle("is-active", isMatch);
+        btn.setAttribute("aria-checked", String(isMatch));
       });
     }
 
@@ -1612,6 +1847,56 @@ if (typeof document !== "undefined") {
         });
       });
     });
+    // 14. Homepage Pricing Billing Toggle, Plan Selection & FAQ Accordion
+    hpBillingBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cycle = btn.getAttribute("data-hp-billing");
+        activeHpBillingCycle = cycle === "yearly" ? "yearly" : "monthly";
+        renderHomepagePricing();
+      });
+    });
+
+    document.querySelectorAll("[data-hp-select-plan]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const planKey = btn.getAttribute("data-hp-select-plan") || "business";
+        const planLabel =
+          planKey === "enterprise"
+            ? getTranslation(currentLang, "hp_plan_ent_name")
+            : getTranslation(currentLang, "hp_plan_biz_name");
+        const cycleLabel =
+          activeHpBillingCycle === "yearly"
+            ? getTranslation(currentLang, "hp_bill_yearly")
+            : getTranslation(currentLang, "hp_bill_monthly");
+        const msgInput = document.getElementById("contact-message");
+        const contactSection = document.getElementById("contact");
+        const nameInput = document.getElementById("contact-name");
+
+        if (msgInput) {
+          msgInput.value =
+            currentLang === "ne"
+              ? `म ${planLabel} (${cycleLabel}) योजना बारे जानकारी र डेमो चाहन्छु।`
+              : `Interested in the ${planLabel} plan (${cycleLabel} billing preference). Please share onboarding details.`;
+        }
+        if (contactSection && typeof contactSection.scrollIntoView === "function") {
+          contactSection.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+        }
+        if (nameInput && typeof nameInput.focus === "function") {
+          setTimeout(() => nameInput.focus({ preventScroll: true }), 320);
+        }
+      });
+    });
+
+    document.querySelectorAll("#hp-pricing-faq .hp-faq-trigger").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const expanded = trigger.getAttribute("aria-expanded") === "true";
+        const targetId = trigger.getAttribute("aria-controls");
+        const panel = targetId ? document.getElementById(targetId) : null;
+        trigger.setAttribute("aria-expanded", String(!expanded));
+        if (panel) {
+          panel.hidden = expanded;
+        }
+      });
+    });
   });
 }
 
@@ -1629,5 +1914,6 @@ if (typeof module !== "undefined" && module.exports) {
     buildMailtoHref,
     getAiDemoAnswer,
     matchesFilterCategory,
+    getHomepagePricingCopy,
   };
 }

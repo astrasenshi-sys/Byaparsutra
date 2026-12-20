@@ -4,10 +4,62 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 import {
+  DEFAULT_LASTMOD,
+  buildRobotsTxt,
   buildSitemapXml,
-  isXmlRoutePathname,
+  getXmlRouteTarget,
+  resolveBuildOrigin,
   resolveRequestOrigin,
-} from './sitemap-builder';
+} from './sitemap-builder.ts';
+
+const rootDir = import.meta.dirname;
+
+function createStaticAndXmlMiddleware() {
+  return (
+    req: {url?: string; headers: Record<string, string | string[] | undefined>},
+    res: {
+      statusCode: number;
+      setHeader: (name: string, value: string) => void;
+      end: (body: string) => void;
+    },
+    next: () => void
+  ) => {
+    const url = req.url || '';
+    const [pathname, search] = url.split('?');
+    const xmlTarget = getXmlRouteTarget(pathname);
+    if (xmlTarget) {
+      const origin = resolveRequestOrigin(
+        req.headers,
+        process.env.APP_URL,
+        process.env.SITE_URL
+      );
+      const xml = buildSitemapXml(origin, DEFAULT_LASTMOD, xmlTarget);
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.end(xml);
+      return;
+    }
+    if (pathname === '/robots.txt') {
+      const origin = resolveRequestOrigin(
+        req.headers,
+        process.env.APP_URL,
+        process.env.SITE_URL
+      );
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      res.end(buildRobotsTxt(origin));
+      return;
+    }
+    const suffix = search ? `?${search}` : '';
+    if (pathname === '/support' || pathname === '/support/') {
+      req.url = `/support.html${suffix}`;
+    } else if (pathname === '/pricing' || pathname === '/pricing/') {
+      req.url = `/pricing.html${suffix}`;
+    }
+    next();
+  };
+}
 
 export default defineConfig(() => {
   return {
@@ -24,13 +76,13 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcAssets = path.resolve(rootDir, 'src/assets');
           const distSrcAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distSrcAssets, {recursive: true, force: true});
           }
-          const rootAssets = path.resolve(__dirname, 'assets');
+          const rootAssets = path.resolve(rootDir, 'assets');
           const distRootAssets = path.resolve(distDir, 'assets');
           if (fs.existsSync(distDir) && fs.existsSync(rootAssets)) {
             fs.cpSync(rootAssets, distRootAssets, {recursive: true, force: true});
@@ -44,70 +96,53 @@ export default defineConfig(() => {
             'support.html',
             'support.css',
             'support.js',
-            'sitemap.xml',
-            'xml',
-            'robots.txt',
           ];
           for (const fileName of rootFiles) {
-            const srcFile = path.resolve(__dirname, fileName);
+            const srcFile = path.resolve(rootDir, fileName);
             const distFile = path.resolve(distDir, fileName);
             if (fs.existsSync(distDir) && fs.existsSync(srcFile)) {
               fs.copyFileSync(srcFile, distFile);
             }
+          }
+          if (fs.existsSync(distDir)) {
+            const buildOrigin = resolveBuildOrigin(
+              process.env.SITE_URL,
+              process.env.APP_URL
+            );
+            fs.writeFileSync(
+              path.resolve(distDir, 'sitemap.xml'),
+              buildSitemapXml(buildOrigin, DEFAULT_LASTMOD, 'all')
+            );
+            fs.writeFileSync(
+              path.resolve(distDir, 'xml'),
+              buildSitemapXml(buildOrigin, DEFAULT_LASTMOD, 'all')
+            );
+            fs.writeFileSync(
+              path.resolve(distDir, 'index.xml'),
+              buildSitemapXml(buildOrigin, DEFAULT_LASTMOD, 'index')
+            );
+            fs.writeFileSync(
+              path.resolve(distDir, 'pricing.xml'),
+              buildSitemapXml(buildOrigin, DEFAULT_LASTMOD, 'pricing')
+            );
+            fs.writeFileSync(
+              path.resolve(distDir, 'support.xml'),
+              buildSitemapXml(buildOrigin, DEFAULT_LASTMOD, 'support')
+            );
+            fs.writeFileSync(
+              path.resolve(distDir, 'robots.txt'),
+              buildRobotsTxt(buildOrigin)
+            );
           }
         },
       },
       {
         name: 'clean-static-page-routes',
         configureServer(server) {
-          server.middlewares.use((req, res, next) => {
-            const url = req.url || '';
-            const [pathname, search] = url.split('?');
-            if (isXmlRoutePathname(pathname)) {
-              const origin = resolveRequestOrigin(
-                req.headers as Record<string, string | string[] | undefined>,
-                process.env.APP_URL
-              );
-              const xml = buildSitemapXml(origin);
-              res.statusCode = 200;
-              res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-              res.setHeader('X-Content-Type-Options', 'nosniff');
-              res.end(xml);
-              return;
-            }
-            const suffix = search ? `?${search}` : '';
-            if (pathname === '/support' || pathname === '/support/') {
-              req.url = `/support.html${suffix}`;
-            } else if (pathname === '/pricing' || pathname === '/pricing/') {
-              req.url = `/pricing.html${suffix}`;
-            }
-            next();
-          });
+          server.middlewares.use(createStaticAndXmlMiddleware());
         },
         configurePreviewServer(server) {
-          server.middlewares.use((req, res, next) => {
-            const url = req.url || '';
-            const [pathname, search] = url.split('?');
-            if (isXmlRoutePathname(pathname)) {
-              const origin = resolveRequestOrigin(
-                req.headers as Record<string, string | string[] | undefined>,
-                process.env.APP_URL
-              );
-              const xml = buildSitemapXml(origin);
-              res.statusCode = 200;
-              res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-              res.setHeader('X-Content-Type-Options', 'nosniff');
-              res.end(xml);
-              return;
-            }
-            const suffix = search ? `?${search}` : '';
-            if (pathname === '/support' || pathname === '/support/') {
-              req.url = `/support.html${suffix}`;
-            } else if (pathname === '/pricing' || pathname === '/pricing/') {
-              req.url = `/pricing.html${suffix}`;
-            }
-            next();
-          });
+          server.middlewares.use(createStaticAndXmlMiddleware());
         },
       },
     ],
@@ -119,7 +154,7 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(rootDir, '.'),
       },
     },
     server: {

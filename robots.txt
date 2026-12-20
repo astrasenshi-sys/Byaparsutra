@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /app/
+Disallow: /private/
 
-Sitemap: /sitemap.xml
+# Note: app.byaparsutra.cv is a separate subdomain and requires its own
+# robots.txt (Disallow: /) and X-Robots-Tag: noindex, nofollow header.
+Sitemap: https://byaparsutra.cv/sitemap.xml

@@ -1,0 +1,66 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*\\.xml)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/(xml|index/xml|pricing/xml|support/xml)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/(api|admin|dashboard|login|app|private)(/.*)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/xml", "destination": "/sitemap.xml" },
+    { "source": "/sitemap", "destination": "/sitemap.xml" },
+    { "source": "/index/xml", "destination": "/index.xml" },
+    { "source": "/index/sitemap.xml", "destination": "/index.xml" },
+    { "source": "/pricing/xml", "destination": "/pricing.xml" },
+    { "source": "/pricing/sitemap.xml", "destination": "/pricing.xml" },
+    { "source": "/support/xml", "destination": "/support.xml" },
+    { "source": "/support/sitemap.xml", "destination": "/support.xml" },
+    { "source": "/pricing", "destination": "/pricing.html" },
+    { "source": "/support", "destination": "/support.html" }
+  ]
+}
