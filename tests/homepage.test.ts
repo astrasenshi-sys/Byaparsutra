@@ -7,10 +7,15 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const bp = require('../script.js');
 
-test('ERP_LOGIN_URL defaults to configured localhost login endpoint', () => {
-  assert.equal(bp.ERP_LOGIN_URL, 'http://localhost:3001/login');
-  assert.equal(bp.resolveLoginUrl(), 'http://localhost:3001/login');
+test('ERP_LOGIN_URL defaults to configured app.byaparsutra.cv login endpoint', () => {
+  assert.equal(bp.ERP_LOGIN_URL, 'https://app.byaparsutra.cv');
+  assert.equal(bp.resolveLoginUrl(), 'https://app.byaparsutra.cv');
   assert.equal(bp.resolveLoginUrl('https://erp.example.com/login'), 'https://erp.example.com/login');
+
+  const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  assert.equal(html.includes('localhost:3001'), false);
+  assert.ok(html.includes('href="https://app.byaparsutra.cv"'));
+  assert.ok(html.includes('href="./support.html"'));
 });
 
 test('CONTACT_CONFIG exposes configured BYAPARSUTRA contact details', () => {
@@ -126,4 +131,28 @@ test('buildMailtoHref formats inquiry details safely', () => {
   });
   assert.ok(href.startsWith(`mailto:${bp.CONTACT_CONFIG.emailAddressForMailto}?subject=`));
   assert.ok(href.includes('Himal%20Store'));
+});
+
+test('Homepage Pricing section exists and getHomepagePricingCopy toggles Monthly/Yearly without inventing prices', () => {
+  const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  assert.ok(html.includes('id="pricing"'));
+  assert.ok(html.includes('id="hp-billing-toggle"'));
+  assert.ok(html.includes('id="hp-pricing-faq"'));
+
+  const enMonthly = bp.getHomepagePricingCopy('monthly', 'en');
+  assert.equal(enMonthly.cycle, 'monthly');
+  assert.equal(enMonthly.starterPrice, 'FREE');
+  assert.equal(enMonthly.businessPrice, 'Price TBD');
+  assert.equal(enMonthly.enterprisePrice, 'Custom Pricing');
+  assert.match(enMonthly.businessCycle, /Monthly/i);
+
+  const enYearly = bp.getHomepagePricingCopy('yearly', 'en');
+  assert.equal(enYearly.cycle, 'yearly');
+  assert.equal(enYearly.businessPrice, 'Price TBD');
+  assert.match(enYearly.businessCycle, /Yearly/i);
+  assert.equal(/Rs\.|NPR|20%|50%|trial/i.test(enYearly.billingNote), false);
+
+  const neYearly = bp.getHomepagePricingCopy('yearly', 'ne');
+  assert.equal(neYearly.starterPrice, 'निःशुल्क (FREE)');
+  assert.equal(neYearly.businessPrice, 'मूल्य TBD');
 });
