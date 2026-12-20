@@ -185,8 +185,9 @@ const PRICING_TRANSLATIONS = {
     form_msg_lbl: "Message",
     sales_msg_ph: "Tell us about your number of shops, staff counters, or workflow needs...",
     sales_static_note:
-      "Static preview form: no payment or automated subscription is processed here.",
-    sales_submit: "Prepare Sales Inquiry",
+      "No online payment is processed here — your inquiry is delivered directly to the BYAPARSUTRA Owner Inbox.",
+    sales_submit: "Send Sales Inquiry",
+    sales_sending: "Sending...",
 
     err_name_req: "Please enter your full name (at least 2 characters).",
     err_email_req: "Please enter a valid email address.",
@@ -194,6 +195,10 @@ const PRICING_TRANSLATIONS = {
     err_msg_req: "Please enter a brief message (at least 10 characters).",
     sales_ready_prefix:
       "Sales inquiry validated locally (this static pricing page has no payment gateway or backend server). Open your email app or reach us directly:",
+    sales_sent_prefix:
+      "Thank you! Your sales inquiry has been delivered directly to the BYAPARSUTRA Owner Inbox. We will follow up shortly.",
+    sales_send_error_prefix:
+      "Could not save your sales inquiry online right now. Open your email app or reach us directly:",
     form_mailto_cta: "Open in Email App",
 
     cta_kicker: "आजै सुरु गर्नुहोस् · Get Started Today",
@@ -210,6 +215,7 @@ const PRICING_TRANSLATIONS = {
     footer_compare: "Feature Comparison",
     footer_faq: "Pricing FAQ",
     footer_contact: "Contact",
+    footer_owner_inbox: "Owner Inbox (Locked)",
     footer_rights: "All rights reserved.",
     footer_tagline: "व्यापार व्यवस्थापन प्रणाली",
   },
@@ -355,8 +361,9 @@ const PRICING_TRANSLATIONS = {
     form_msg_lbl: "सन्देश",
     sales_msg_ph: "तपाईंको पसल शाखा संख्या, काउन्टर वा आवश्यकता बारे लेख्नुहोस्...",
     sales_static_note:
-      "स्थिर फारम पूर्वावलोकन: यहाँ कुनै अनलाइन भुक्तानी वा स्वचालित सदस्यता काटिँदैन।",
-    sales_submit: "सेल्स सन्देश तयार गर्नुहोस्",
+      "यहाँ अनलाइन भुक्तानी हुँदैन — तपाईंको सेल्स सन्देश सिधै BYAPARSUTRA मालिक इनबक्स (Owner Inbox) मा पठाइन्छ।",
+    sales_submit: "सेल्स सन्देश पठाउनुहोस्",
+    sales_sending: "पठाउँदै छ...",
 
     err_name_req: "कृपया कम्तीमा २ अक्षरको पूरा नाम लेख्नुहोस्।",
     err_email_req: "कृपया मान्य इमेल ठेगाना लेख्नुहोस्।",
@@ -364,6 +371,10 @@ const PRICING_TRANSLATIONS = {
     err_msg_req: "कृपया कम्तीमा १० अक्षरको सन्देश लेख्नुहोस्।",
     sales_ready_prefix:
       "तपाईंको सेल्स विवरण स्थानीय रूपमा प्रमाणित भयो (यहाँ पेमेन्ट गेटवे वा ब्याकएन्ड सर्भर छैन)। कृपया इमेल एपमार्फत वा सिधै सम्पर्क गर्नुहोस्:",
+    sales_sent_prefix:
+      "धन्यवाद! तपाईंको सेल्स सन्देश सिधै BYAPARSUTRA मालिक इनबक्स (Owner Inbox) मा पठाइयो। हामी छिट्टै सम्पर्क गर्नेछौं।",
+    sales_send_error_prefix:
+      "अहिले अनलाइन सेल्स सन्देश पठाउन सकिएन। कृपया इमेल एपमार्फत वा सिधै सम्पर्क गर्नुहोस्:",
     form_mailto_cta: "इमेल एपमा खोल्नुहोस्",
 
     cta_kicker: "आजै सुरु गर्नुहोस् · Get Started Today",
@@ -380,6 +391,7 @@ const PRICING_TRANSLATIONS = {
     footer_compare: "सुविधा तुलना",
     footer_faq: "प्रश्न र उत्तर (FAQ)",
     footer_contact: "सम्पर्क",
+    footer_owner_inbox: "मालिक इनबक्स (लक गरिएको)",
     footer_rights: "सर्वाधिकार सुरक्षित।",
     footer_tagline: "व्यापार व्यवस्थापन प्रणाली",
   },
@@ -756,24 +768,30 @@ if (typeof document !== "undefined") {
       });
     });
 
-    // 9. Sales Inquiry Form Validation
+    // 9. Sales Inquiry Form Validation & Direct Owner Inbox Delivery
     const salesForm = document.getElementById("sales-inquiry-form");
     const salesFeedback = document.getElementById("sales-feedback");
+    const salesSubmitBtn = document.getElementById("sales-submit-btn");
 
     function renderSalesFeedback(formData) {
-      if (!salesFeedback) return;
+      if (!salesFeedback || !formData) return;
       salesFeedback.innerHTML = "";
       const p = document.createElement("p");
-      p.textContent = getTranslation(currentLang, "sales_ready_prefix");
-      const actionWrap = document.createElement("div");
-      actionWrap.style.marginTop = "10px";
-      const mailtoLink = document.createElement("a");
-      mailtoLink.className = "text-link";
-      mailtoLink.href = buildSalesMailtoHref(formData);
-      mailtoLink.textContent = `${getTranslation(currentLang, "form_mailto_cta")} (${CONTACT_CONFIG.email})`;
-      actionWrap.appendChild(mailtoLink);
-      salesFeedback.appendChild(p);
-      salesFeedback.appendChild(actionWrap);
+      if (formData.delivered) {
+        p.textContent = getTranslation(currentLang, "sales_sent_prefix");
+        salesFeedback.appendChild(p);
+      } else {
+        p.textContent = getTranslation(currentLang, "sales_send_error_prefix");
+        const actionWrap = document.createElement("div");
+        actionWrap.style.marginTop = "10px";
+        const mailtoLink = document.createElement("a");
+        mailtoLink.className = "text-link";
+        mailtoLink.href = buildSalesMailtoHref(formData);
+        mailtoLink.textContent = `${getTranslation(currentLang, "form_mailto_cta")} (${CONTACT_CONFIG.email})`;
+        actionWrap.appendChild(mailtoLink);
+        salesFeedback.appendChild(p);
+        salesFeedback.appendChild(actionWrap);
+      }
       salesFeedback.hidden = false;
     }
 
@@ -789,7 +807,7 @@ if (typeof document !== "undefined") {
     }
 
     if (salesForm) {
-      salesForm.addEventListener("submit", (e) => {
+      salesForm.addEventListener("submit", async (e) => {
         e.preventDefault();
 
         const formData = {
@@ -815,8 +833,34 @@ if (typeof document !== "undefined") {
           return;
         }
 
-        lastSubmittedSalesData = formData;
-        renderSalesFeedback(formData);
+        if (salesSubmitBtn) {
+          salesSubmitBtn.disabled = true;
+          salesSubmitBtn.textContent = getTranslation(currentLang, "sales_sending");
+        }
+
+        let delivered = false;
+        try {
+          if (window.ByaparsutraInbox && typeof window.ByaparsutraInbox.submitPublicInquiry === "function") {
+            await window.ByaparsutraInbox.submitPublicInquiry({
+              source: "pricing",
+              ...formData,
+            });
+            delivered = true;
+          }
+        } catch (err) {
+          console.error("Sales inquiry delivery error:", err);
+        } finally {
+          if (salesSubmitBtn) {
+            salesSubmitBtn.disabled = false;
+            salesSubmitBtn.textContent = getTranslation(currentLang, "sales_submit");
+          }
+        }
+
+        lastSubmittedSalesData = { ...formData, delivered };
+        renderSalesFeedback(lastSubmittedSalesData);
+        if (delivered) {
+          salesForm.reset();
+        }
       });
     }
 

@@ -29,7 +29,7 @@
       ]
     },
     {
-      "source": "/(api|admin|dashboard|login|app|private)(/.*)?",
+      "source": "/(api|admin|dashboard|login|app|private|inbox|inbox\\.html)(/.*)?",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -61,6 +61,7 @@
     { "source": "/support/xml", "destination": "/support.xml" },
     { "source": "/support/sitemap.xml", "destination": "/support.xml" },
     { "source": "/pricing", "destination": "/pricing.html" },
-    { "source": "/support", "destination": "/support.html" }
+    { "source": "/support", "destination": "/support.html" },
+    { "source": "/inbox", "destination": "/inbox.html" }
   ]
 }

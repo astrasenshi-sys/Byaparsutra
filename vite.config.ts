@@ -56,6 +56,8 @@ function createStaticAndXmlMiddleware() {
       req.url = `/support.html${suffix}`;
     } else if (pathname === '/pricing' || pathname === '/pricing/') {
       req.url = `/pricing.html${suffix}`;
+    } else if (pathname === '/inbox' || pathname === '/inbox/') {
+      req.url = `/inbox.html${suffix}`;
     }
     next();
   };
@@ -96,6 +98,11 @@ export default defineConfig(() => {
             'support.html',
             'support.css',
             'support.js',
+            'inbox.html',
+            'inbox.css',
+            'inbox.js',
+            'inbox-logic.js',
+            'firebase-inquiry.js',
           ];
           for (const fileName of rootFiles) {
             const srcFile = path.resolve(rootDir, fileName);

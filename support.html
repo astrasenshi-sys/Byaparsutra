@@ -531,10 +531,10 @@
 
             <div class="form-actions">
               <p class="form-note" data-i18n="tk_form_note">
-                Frontend validation preview only — no ticket is saved or transmitted.
+                Tickets are delivered directly to BYAPARSUTRA's private Owner Inbox.
               </p>
-              <button type="submit" class="btn btn-primary" data-i18n="tk_submit">
-                Submit Ticket (Demo)
+              <button type="submit" class="btn btn-primary" id="ticket-submit-btn" data-i18n="tk_submit">
+                Submit Support Ticket
               </button>
             </div>
 
@@ -622,6 +622,11 @@
             <li class="footer-login-item">
               <a href="https://app.byaparsutra.cv" rel="nofollow" class="footer-login-link" data-login-link data-i18n="cta_button">
                 Login to BYAPARSUTRA
+              </a>
+            </li>
+            <li>
+              <a href="./inbox.html" rel="nofollow" class="footer-inbox-link" data-i18n="footer_owner_inbox">
+                Owner Inbox (Locked)
               </a>
             </li>
           </ul>
@@ -745,6 +750,8 @@
       </button>
     </div>
 
+    <script src="./inbox-logic.js" defer></script>
+    <script type="module" src="./firebase-inquiry.js"></script>
     <script src="./support.js" defer></script>
   </body>
 </html>

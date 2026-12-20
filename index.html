@@ -2480,10 +2480,10 @@
 
               <div class="form-footer">
                 <p class="form-static-note" data-i18n="form_static_note">
-                  Static preview form: validates inputs locally without sending data to a server.
+                  Messages are delivered directly to BYAPARSUTRA's private Owner Inbox.
                 </p>
-                <button type="submit" class="btn btn-primary" data-i18n="form_submit">
-                  Prepare Inquiry
+                <button type="submit" class="btn btn-primary" id="contact-submit-btn" data-i18n="form_submit">
+                  Send Inquiry
                 </button>
               </div>
 
@@ -2549,6 +2549,11 @@
                 Login to BYAPARSUTRA
               </a>
             </li>
+            <li>
+              <a href="./inbox.html" rel="nofollow" class="footer-inbox-link" data-i18n="footer_owner_inbox">
+                Owner Inbox (Locked)
+              </a>
+            </li>
           </ul>
         </div>
       </div>
@@ -2575,6 +2580,8 @@
       </svg>
     </button>
 
+    <script src="./inbox-logic.js" defer></script>
+    <script type="module" src="./firebase-inquiry.js"></script>
     <script src="./script.js" defer></script>
   </body>
 </html>

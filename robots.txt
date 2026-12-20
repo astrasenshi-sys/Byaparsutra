@@ -4,6 +4,8 @@ Disallow: /api/
 Disallow: /admin/
 Disallow: /dashboard/
 Disallow: /login
+Disallow: /inbox
+Disallow: /inbox.html
 Disallow: /app/
 Disallow: /private/
 

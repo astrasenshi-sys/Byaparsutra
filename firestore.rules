@@ -1,0 +1,99 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner() {
+      return request.auth != null &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email == 'astrasenshi@gmail.com';
+    }
+
+    function isValidInquiryShape(data) {
+      return data.keys().hasAll([
+          'source',
+          'name',
+          'business',
+          'email',
+          'phone',
+          'subject',
+          'plan',
+          'cycle',
+          'category',
+          'message',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'source',
+          'name',
+          'business',
+          'email',
+          'phone',
+          'subject',
+          'plan',
+          'cycle',
+          'category',
+          'message',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.source is string && data.source in ['contact', 'pricing', 'support'] &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
+        data.business is string && data.business.size() <= 120 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+        data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') &&
+        data.phone is string && data.phone.size() <= 40 &&
+        data.subject is string && data.subject.size() <= 160 &&
+        data.plan is string && data.plan.size() <= 30 &&
+        data.cycle is string && data.cycle.size() <= 20 &&
+        data.category is string && data.category.size() <= 60 &&
+        data.message is string && data.message.size() >= 8 && data.message.size() <= 2500 &&
+        data.status is string && data.status in ['new', 'reviewed', 'resolved'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidInquiryCreate(data) {
+      return isValidInquiryShape(data) &&
+        data.status == 'new' &&
+        data.createdAt == request.time &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidInquiryUpdate(data) {
+      return isValidInquiryShape(data) &&
+        data.createdAt == existing().createdAt &&
+        data.updatedAt == request.time;
+    }
+
+    match /inquiries/{inquiryId} {
+      allow get: if isOwner() && isValidId(inquiryId);
+      allow list: if isOwner();
+      allow create: if isValidId(inquiryId) && isValidInquiryCreate(incoming());
+      allow update: if isOwner() &&
+        isValidId(inquiryId) &&
+        isValidInquiryUpdate(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isOwner() && isValidId(inquiryId);
+    }
+  }
+}

@@ -857,10 +857,10 @@
 
               <div class="form-footer">
                 <p class="form-static-note" data-i18n="sales_static_note">
-                  Static preview form: no payment or automated subscription is processed here.
+                  Messages are delivered directly to BYAPARSUTRA's private Owner Inbox (no billing is charged here).
                 </p>
-                <button type="submit" class="btn btn-primary" data-i18n="sales_submit">
-                  Prepare Sales Inquiry
+                <button type="submit" class="btn btn-primary" id="sales-submit-btn" data-i18n="sales_submit">
+                  Send Sales Inquiry
                 </button>
               </div>
 
@@ -953,6 +953,11 @@
                 Login to BYAPARSUTRA
               </a>
             </li>
+            <li>
+              <a href="./inbox.html" rel="nofollow" class="footer-inbox-link" data-i18n="footer_owner_inbox">
+                Owner Inbox (Locked)
+              </a>
+            </li>
           </ul>
         </div>
       </div>
@@ -979,6 +984,8 @@
       </svg>
     </button>
 
+    <script src="./inbox-logic.js" defer></script>
+    <script type="module" src="./firebase-inquiry.js"></script>
     <script src="./pricing.js" defer></script>
   </body>
 </html>

@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Customer Inquiry",
+      "description": "Customer inquiry, sales request, or support ticket submitted from public BYAPARSUTRA pages and readable only by the verified owner.",
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["contact", "pricing", "support"],
+          "maxLength": 20,
+          "description": "Public page form origin."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Customer full name."
+        },
+        "business": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional business or shop name."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Customer email address."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional customer phone number."
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional ticket or inquiry subject."
+        },
+        "plan": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Optional selected pricing tier."
+        },
+        "cycle": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Optional billing view preference."
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional support topic category."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 2500,
+          "description": "Customer message or support description."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "resolved"],
+          "maxLength": 20,
+          "description": "Owner workflow status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "source",
+        "name",
+        "business",
+        "email",
+        "phone",
+        "subject",
+        "plan",
+        "cycle",
+        "category",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": {
+        "$ref": "#/entities/Inquiry"
+      },
+      "description": "Write-once public customer inquiry intake locked for owner-only reading, status triage, and deletion."
+    }
+  }
+}

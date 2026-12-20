@@ -214,6 +214,8 @@ export function buildRobotsTxt(origin: string = DEFAULT_SITE_ORIGIN): string {
     'Disallow: /admin/',
     'Disallow: /dashboard/',
     'Disallow: /login',
+    'Disallow: /inbox',
+    'Disallow: /inbox.html',
     'Disallow: /app/',
     'Disallow: /private/',
     '',

@@ -279,14 +279,16 @@ const TRANSLATIONS = {
     form_msg_lbl: "Message",
     form_msg_ph: "Tell us about your shop or business needs...",
     form_static_note:
-      "Static preview form: validates inputs locally without sending data to a server.",
-    form_submit: "Prepare Inquiry",
+      "Your inquiry is validated and sent directly to the BYAPARSUTRA Owner Inbox.",
+    form_submit: "Send Inquiry",
+    form_sending: "Sending...",
 
     footer_desc:
       "व्यापार व्यवस्थापन प्रणाली — Modern, organized ERP software for sales, inventory, billing, and credit management in Nepal.",
     footer_quick: "Quick Links",
     footer_modules: "Key Features",
     footer_contact: "Contact",
+    footer_owner_inbox: "Owner Inbox (Locked)",
     footer_rights: "All rights reserved.",
     footer_tagline: "व्यापार व्यवस्थापन प्रणाली",
     footer_ai: "AI Assistant Demo",
@@ -488,6 +490,10 @@ const TRANSLATIONS = {
     err_msg_req: "Please enter a brief message (at least 10 characters).",
     form_ready_prefix:
       "Inquiry validated locally (this static homepage has no backend email server). You can reach out directly using the configured contact details or open your email app:",
+    form_sent_prefix:
+      "Thank you! Your inquiry has been delivered directly to the BYAPARSUTRA Owner Inbox. We will follow up via your email or phone.",
+    form_send_error_prefix:
+      "Could not save your inquiry online right now. Please send it directly via email app or phone:",
     form_mailto_cta: "Open in Email App",
 
     hp_pr_kicker: "Pricing & Plans",
@@ -835,14 +841,16 @@ const TRANSLATIONS = {
     form_msg_lbl: "सन्देश",
     form_msg_ph: "आफ्नो पसल वा व्यापारिक आवश्यकता बारे लेख्नुहोस्...",
     form_static_note:
-      "स्थिर फारम पूर्वावलोकन: विवरण स्थानीय रूपमै जाँचिन्छ (ब्याकएन्ड सर्भर बिना इमेल पठाइँदैन)।",
-    form_submit: "सन्देश तयार गर्नुहोस्",
+      "तपाईंको सन्देश प्रमाणित गरी सिधै BYAPARSUTRA मालिक इनबक्स (Owner Inbox) मा पठाइनेछ।",
+    form_submit: "सन्देश पठाउनुहोस्",
+    form_sending: "पठाउँदै छ...",
 
     footer_desc:
       "व्यापार व्यवस्थापन प्रणाली — नेपालमा बिक्री, स्टक, बिलिङ र उधारो व्यवस्थापनका लागि आधुनिक ईआरपी सफ्टवेयर।",
     footer_quick: "द्रुत लिङ्कहरू",
     footer_modules: "मुख्य सुविधाहरू",
     footer_contact: "सम्पर्क",
+    footer_owner_inbox: "मालिक इनबक्स (लक गरिएको)",
     footer_rights: "सर्वाधिकार सुरक्षित।",
     footer_tagline: "व्यापार व्यवस्थापन प्रणाली",
     footer_ai: "AI सहायक डेमो",
@@ -1044,6 +1052,10 @@ const TRANSLATIONS = {
     err_msg_req: "कृपया कम्तीमा १० अक्षरको सन्देश लेख्नुहोस्।",
     form_ready_prefix:
       "तपाईंको विवरण स्थानीय रूपमा प्रमाणित भयो (यहाँ ब्याकएन्ड सर्भर छैन)। कृपया तल दिइएको इमेल वा फोनमार्फत सिधै सम्पर्क गर्नुहोस्:",
+    form_sent_prefix:
+      "धन्यवाद! तपाईंको सन्देश सिधै BYAPARSUTRA मालिक इनबक्स (Owner Inbox) मा सुरक्षित रूपमा पठाइयो। हामी छिट्टै तपाईंको इमेल वा फोनमा सम्पर्क गर्नेछौं।",
+    form_send_error_prefix:
+      "अहिले अनलाइन सन्देश पठाउन सकिएन। कृपया सिधै इमेल एप वा फोनमार्फत सम्पर्क गर्नुहोस्:",
     form_mailto_cta: "इमेल एपमा खोल्नुहोस्",
 
     hp_pr_kicker: "मूल्य र योजनाहरू",
@@ -1716,9 +1728,10 @@ if (typeof document !== "undefined") {
       });
     }
 
-    // 9. Contact form client-side validation & honest static preview feedback
+    // 9. Contact form validation & direct delivery to locked Owner Inbox
     const contactForm = document.getElementById("contact-form");
     const feedbackBox = document.getElementById("form-feedback");
+    const contactSubmitBtn = document.getElementById("contact-submit-btn");
 
     function setFieldError(inputId, errorId, message) {
       const inputEl = document.getElementById(inputId);
@@ -1732,7 +1745,7 @@ if (typeof document !== "undefined") {
     }
 
     if (contactForm) {
-      contactForm.addEventListener("submit", (e) => {
+      contactForm.addEventListener("submit", async (e) => {
         e.preventDefault();
 
         const formData = {
@@ -1755,19 +1768,52 @@ if (typeof document !== "undefined") {
           return;
         }
 
+        if (contactSubmitBtn) {
+          contactSubmitBtn.disabled = true;
+          contactSubmitBtn.textContent = getTranslation(currentLang, "form_sending");
+        }
+
+        let delivered = false;
+        try {
+          if (window.ByaparsutraInbox && typeof window.ByaparsutraInbox.submitPublicInquiry === "function") {
+            await window.ByaparsutraInbox.submitPublicInquiry({
+              source: "contact",
+              ...formData,
+            });
+            delivered = true;
+          }
+        } catch (err) {
+          console.error("Contact form delivery error:", err);
+        } finally {
+          if (contactSubmitBtn) {
+            contactSubmitBtn.disabled = false;
+            contactSubmitBtn.textContent = getTranslation(currentLang, "form_submit");
+          }
+        }
+
         if (feedbackBox) {
           feedbackBox.innerHTML = "";
           const p = document.createElement("p");
-          p.textContent = getTranslation(currentLang, "form_ready_prefix");
-          const actionWrap = document.createElement("div");
-          actionWrap.style.marginTop = "10px";
-          const mailtoLink = document.createElement("a");
-          mailtoLink.className = "text-link";
-          mailtoLink.href = buildMailtoHref(formData);
-          mailtoLink.textContent = `${getTranslation(currentLang, "form_mailto_cta")} (${CONTACT_CONFIG.email})`;
-          actionWrap.appendChild(mailtoLink);
-          feedbackBox.appendChild(p);
-          feedbackBox.appendChild(actionWrap);
+          if (delivered) {
+            p.textContent = getTranslation(currentLang, "form_sent_prefix");
+            feedbackBox.appendChild(p);
+            contactForm.reset();
+            setFieldError("contact-name", "error-name", "");
+            setFieldError("contact-email", "error-email", "");
+            setFieldError("contact-phone", "error-phone", "");
+            setFieldError("contact-message", "error-message", "");
+          } else {
+            p.textContent = getTranslation(currentLang, "form_send_error_prefix");
+            const actionWrap = document.createElement("div");
+            actionWrap.style.marginTop = "10px";
+            const mailtoLink = document.createElement("a");
+            mailtoLink.className = "text-link";
+            mailtoLink.href = buildMailtoHref(formData);
+            mailtoLink.textContent = `${getTranslation(currentLang, "form_mailto_cta")} (${CONTACT_CONFIG.email})`;
+            actionWrap.appendChild(mailtoLink);
+            feedbackBox.appendChild(p);
+            feedbackBox.appendChild(actionWrap);
+          }
           feedbackBox.hidden = false;
         }
       });

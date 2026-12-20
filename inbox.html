@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Owner Inbox (Locked) — BYAPARSUTRA</title>
+    <meta
+      name="description"
+      content="Protected owner-only inquiry inbox for BYAPARSUTRA."
+    />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#A72F4B" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./inbox.css" />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('byaparsutra_theme');
+          if (savedTheme === 'dark' || savedTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+          } else if (
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+          ) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip_link">Skip to main content</a>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand-lockup" aria-label="BYAPARSUTRA Home">
+          <img
+            src="./assets/logo.svg"
+            alt="BYAPARSUTRA logo"
+            class="brand-logo"
+            width="34"
+            height="34"
+          />
+          <span class="brand-text">
+            <span class="brand-en">BYAPARSUTRA</span>
+            <span class="brand-sep" aria-hidden="true">·</span>
+            <span class="brand-ne">व्यापारसूत्र</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="./index.html" class="nav-link" data-i18n="nav_home">Home</a>
+          <a href="./pricing.html" class="nav-link" data-i18n="nav_pricing">Pricing</a>
+          <a href="./support.html" class="nav-link" data-i18n="nav_support">Support</a>
+          <a href="./inbox.html" class="nav-link is-active" aria-current="page" data-i18n="nav_inbox">Owner Inbox</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="lang-toggle"
+            class="utility-btn lang-btn"
+            aria-label="Switch language to Nepali"
+            data-testid="lang-toggle"
+          >
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="lang-toggle-label">नेपाली</span>
+          </button>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            class="utility-btn icon-only-btn"
+            aria-label="Switch to dark theme"
+            aria-pressed="false"
+            data-testid="theme-toggle"
+          >
+            <svg class="icon-sm icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-sm icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+
+          <a
+            href="https://app.byaparsutra.cv"
+            rel="nofollow"
+            class="btn btn-primary header-login-btn"
+            data-login-link
+            data-i18n="nav_login"
+          >
+            Login
+          </a>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="hamburger-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg class="icon-md icon-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg class="icon-md icon-menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <nav class="container mobile-nav" aria-label="Mobile navigation">
+          <a href="./index.html" class="mobile-nav-link" data-i18n="nav_home">Home</a>
+          <a href="./pricing.html" class="mobile-nav-link" data-i18n="nav_pricing">Pricing</a>
+          <a href="./support.html" class="mobile-nav-link" data-i18n="nav_support">Support</a>
+          <a href="./inbox.html" class="mobile-nav-link" data-i18n="nav_inbox">Owner Inbox</a>
+          <div class="mobile-nav-actions">
+            <button type="button" id="mobile-lang-toggle" class="utility-btn" data-i18n="mobile_lang_btn">
+              Switch to नेपाली
+            </button>
+            <a href="https://app.byaparsutra.cv" rel="nofollow" class="btn btn-primary" data-login-link data-i18n="nav_login">
+              Login
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="inbox-main">
+      <div class="container">
+        <!-- Loading state while Firebase Auth initializes -->
+        <section id="inbox-loading-view" class="vault-card vault-state-card" aria-live="polite">
+          <div class="vault-lock-badge" aria-hidden="true">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h1 class="vault-title" data-i18n="loading_title">Checking Owner Session...</h1>
+          <p class="vault-subtitle" data-i18n="loading_desc">Verifying encrypted inbox lock status.</p>
+        </section>
+
+        <!-- Locked Gate View (Visible by default when unauthenticated) -->
+        <section id="inbox-locked-view" class="vault-card vault-state-card" hidden>
+          <div class="vault-lock-badge" aria-hidden="true">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <p class="section-kicker" data-i18n="locked_kicker">Private Owner Portal</p>
+          <h1 class="vault-title" data-i18n="locked_title">BYAPARSUTRA Owner Inbox (Locked)</h1>
+          <p class="vault-subtitle" data-i18n="locked_desc">
+            All customer inquiries from the homepage Contact form, Pricing Sales form, and Support Ticket form arrive here automatically. Only the verified owner account can unlock and read them.
+          </p>
+          <div class="vault-owner-pill">
+            <span class="vault-owner-lbl" data-i18n="locked_owner_lbl">Authorized Owner:</span>
+            <code class="vault-owner-email">astrasenshi@gmail.com</code>
+          </div>
+          <div class="vault-actions">
+            <button type="button" id="owner-signin-btn" class="btn btn-primary vault-signin-btn" data-i18n="btn_unlock_google">
+              Unlock with Google
+            </button>
+          </div>
+          <p id="inbox-auth-error" class="vault-error" role="alert" hidden></p>
+          <p class="vault-footnote" data-i18n="locked_note">
+            No customer messages are downloaded or exposed before owner verification succeeds.
+          </p>
+        </section>
+
+        <!-- Access Denied View (Visible if signed in with a non-owner Google account) -->
+        <section id="inbox-denied-view" class="vault-card vault-state-card vault-denied-card" hidden>
+          <div class="vault-lock-badge vault-badge-denied" aria-hidden="true">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="m15 9-6 6"></path>
+              <path d="m9 9 6 6"></path>
+            </svg>
+          </div>
+          <p class="section-kicker" data-i18n="denied_kicker">Access Restricted</p>
+          <h1 class="vault-title" data-i18n="denied_title">Unauthorized Google Account</h1>
+          <p class="vault-subtitle" data-i18n="denied_desc">
+            Only the verified owner account (astrasenshi@gmail.com) is permitted to unlock and read BYAPARSUTRA customer messages.
+          </p>
+          <div class="vault-owner-pill">
+            <span class="vault-owner-lbl" data-i18n="denied_signed_in_lbl">Signed in as:</span>
+            <code id="denied-email" class="vault-owner-email">—</code>
+          </div>
+          <div class="vault-actions">
+            <button type="button" id="owner-signout-denied-btn" class="btn btn-secondary" data-i18n="btn_signout_switch">
+              Sign Out &amp; Switch Account
+            </button>
+          </div>
+        </section>
+
+        <!-- Unlocked Owner Inbox Dashboard -->
+        <section id="inbox-unlocked-view" class="inbox-dashboard" hidden>
+          <div class="inbox-header-bar">
+            <div>
+              <p class="section-kicker" data-i18n="unlocked_kicker">Owner Verified</p>
+              <h1 class="inbox-heading" data-i18n="unlocked_title">Customer Inquiry Inbox</h1>
+              <p class="inbox-owner-meta">
+                <span data-i18n="unlocked_signed_as">Unlocked as</span>
+                <strong id="owner-identity-email">astrasenshi@gmail.com</strong>
+              </p>
+            </div>
+            <div class="inbox-header-controls">
+              <button type="button" id="inbox-refresh-btn" class="btn btn-secondary" data-i18n="btn_refresh">
+                Refresh
+              </button>
+              <button type="button" id="owner-signout-btn" class="btn btn-primary" data-i18n="btn_lock_signout">
+                Lock &amp; Sign Out
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Summary Strip -->
+          <div class="inbox-kpi-grid" aria-label="Inquiry summary metrics">
+            <div class="inbox-kpi-card">
+              <span class="inbox-kpi-lbl" data-i18n="kpi_total">Total Inquiries</span>
+              <strong id="kpi-total" class="inbox-kpi-val tabular-nums">0</strong>
+            </div>
+            <div class="inbox-kpi-card is-accent">
+              <span class="inbox-kpi-lbl" data-i18n="kpi_new">New</span>
+              <strong id="kpi-new" class="inbox-kpi-val tabular-nums">0</strong>
+            </div>
+            <div class="inbox-kpi-card">
+              <span class="inbox-kpi-lbl" data-i18n="kpi_reviewed">Reviewed</span>
+              <strong id="kpi-reviewed" class="inbox-kpi-val tabular-nums">0</strong>
+            </div>
+            <div class="inbox-kpi-card">
+              <span class="inbox-kpi-lbl" data-i18n="kpi_resolved">Resolved</span>
+              <strong id="kpi-resolved" class="inbox-kpi-val tabular-nums">0</strong>
+            </div>
+          </div>
+
+          <!-- Filter & Search Controls -->
+          <div class="inbox-toolbar">
+            <div class="inbox-source-tabs" role="tablist" aria-label="Filter by form source">
+              <button type="button" class="filter-chip is-active" data-source-filter="all" data-i18n="src_all">All</button>
+              <button type="button" class="filter-chip" data-source-filter="contact" data-i18n="src_contact">Contact</button>
+              <button type="button" class="filter-chip" data-source-filter="pricing" data-i18n="src_pricing">Pricing Sales</button>
+              <button type="button" class="filter-chip" data-source-filter="support" data-i18n="src_support">Support Tickets</button>
+            </div>
+
+            <div class="inbox-toolbar-right">
+              <select id="inbox-status-filter" class="inbox-select" aria-label="Filter by status">
+                <option value="all" data-i18n="st_all">All Statuses</option>
+                <option value="new" data-i18n="st_new">New</option>
+                <option value="reviewed" data-i18n="st_reviewed">Reviewed</option>
+                <option value="resolved" data-i18n="st_resolved">Resolved</option>
+              </select>
+
+              <input
+                type="search"
+                id="inbox-search-input"
+                class="inbox-search"
+                placeholder="Search name, business, email, or message..."
+                data-i18n-placeholder="search_ph"
+                aria-label="Search inquiries"
+              />
+            </div>
+          </div>
+
+          <p id="inbox-list-error" class="vault-error" role="alert" hidden></p>
+
+          <div id="inbox-empty" class="inbox-empty-card" hidden>
+            <h2 class="inbox-empty-title" data-i18n="empty_title">No matching inquiries</h2>
+            <p class="inbox-empty-desc" data-i18n="empty_desc">
+              Customer messages submitted from Contact, Pricing, or Support forms will appear here automatically.
+            </p>
+          </div>
+
+          <div id="inbox-list" class="inbox-list" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bottom">
+        <p class="copyright">
+          © <span id="copyright-year">2026</span> BYAPARSUTRA (<span data-i18n="brand_ne_name">व्यापारसूत्र</span>).
+          <span data-i18n="footer_rights">All rights reserved.</span>
+        </p>
+        <p class="footer-tagline" data-i18n="footer_tagline">व्यापार व्यवस्थापन प्रणाली</p>
+      </div>
+    </footer>
+
+    <script src="./inbox-logic.js" defer></script>
+    <script type="module" src="./firebase-inquiry.js"></script>
+    <script src="./inbox.js" defer></script>
+  </body>
+</html>

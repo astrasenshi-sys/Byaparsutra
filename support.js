@@ -101,13 +101,13 @@ const SUPPORT_TRANSLATIONS = {
     cs_seller_cta: "Call Seller",
     cs_unconfigured_action: "Channel unavailable",
 
-    tk_kicker: "Frontend Demo Form",
-    tk_title: "Draft a Support Ticket",
+    tk_kicker: "Support Request Form",
+    tk_title: "Submit a Support Ticket",
     tk_desc:
-      "Test validating an issue report locally before emailing or contacting support directly. No ticket data is stored or sent to a backend server on this static page.",
-    tk_notice_title: "Demo Preview Notice",
+      "Send an issue report or onboarding question directly to the BYAPARSUTRA Owner Inbox so our team can review and respond.",
+    tk_notice_title: "Direct Owner Inbox Delivery",
     tk_notice_body:
-      "Live ticket tracking requires the future BYAPARSUTRA support backend. For immediate assistance today, please use Email Support or Contact Seller above.",
+      "Tickets submitted here are stored safely in the locked BYAPARSUTRA Owner Inbox. For urgent assistance, you can also use Email Support or Contact Seller above.",
     tk_alt_link: "View Contact Support Channels",
     tk_lbl_name: "Customer Name",
     tk_ph_name: "e.g. Sita Adhikari",
@@ -118,8 +118,9 @@ const SUPPORT_TRANSLATIONS = {
     tk_lbl_category: "Issue Category",
     tk_lbl_desc: "Problem Description",
     tk_ph_desc: "Describe what happened, steps taken, and any message shown...",
-    tk_form_note: "Frontend validation preview only — no ticket is saved or transmitted.",
-    tk_submit: "Submit Ticket (Demo)",
+    tk_form_note: "Delivered directly to the locked BYAPARSUTRA Owner Inbox.",
+    tk_submit: "Send Support Ticket",
+    tk_sending: "Sending...",
 
     err_tk_name: "Please enter your name (at least 2 characters).",
     err_tk_email: "Please enter a valid email address.",
@@ -127,6 +128,10 @@ const SUPPORT_TRANSLATIONS = {
     err_tk_desc: "Please describe your issue (at least 12 characters).",
     tk_demo_ready:
       "Ticket preview validated locally. This static site does not store or submit tickets because the live support backend is not connected yet. Please use Contact Support above or send this draft via Email:",
+    tk_sent_prefix:
+      "Thank you! Your support ticket has been delivered directly to the BYAPARSUTRA Owner Inbox.",
+    tk_send_error_prefix:
+      "Could not save your ticket online right now. Please use Contact Support above or send this draft via Email:",
     tk_mailto_cta: "Send Draft via Email App",
 
     cta_kicker: "BYAPARSUTRA ERP · व्यापारसूत्र",
@@ -140,6 +145,7 @@ const SUPPORT_TRANSLATIONS = {
     footer_quick: "Quick Links",
     footer_help_topics: "Support Sections",
     footer_contact: "Contact",
+    footer_owner_inbox: "Owner Inbox (Locked)",
     footer_rights: "All rights reserved.",
     footer_tagline: "व्यापार व्यवस्थापन प्रणाली",
 
@@ -230,13 +236,13 @@ const SUPPORT_TRANSLATIONS = {
     cs_seller_cta: "फोन गर्नुहोस्",
     cs_unconfigured_action: "माध्यम उपलब्ध छैन",
 
-    tk_kicker: "स्थिर डेमो फारम",
-    tk_title: "सपोर्ट टिकट मस्यौदा (Demo)",
+    tk_kicker: "सपोर्ट अनुरोध फारम",
+    tk_title: "सपोर्ट टिकट पठाउनुहोस्",
     tk_desc:
-      "इमेल पठाउनु वा सम्पर्क गर्नुअघि समस्या विवरण स्थानीय रूपमा जाँच गर्नुहोस्। यस स्थिर पृष्ठमा कुनै टिकट भण्डारण वा सर्भरमा पठाइँदैन।",
-    tk_notice_title: "डेमो पूर्वअवलोकन सूचना",
+      "आफ्नो समस्या वा सहयोग अनुरोध सिधै BYAPARSUTRA मालिक इनबक्स (Owner Inbox) मा पठाउनुहोस्।",
+    tk_notice_title: "सिधै मालिक इनबक्समा पठाइने",
     tk_notice_body:
-      "प्रत्यक्ष टिकट ट्र्याकिङका लागि भविष्यको BYAPARSUTRA सपोर्ट ब्याकएन्ड आवश्यक पर्छ। आज तुरुन्त सहयोगका लागि माथिको इमेल वा बिक्रेता सम्पर्क प्रयोग गर्नुहोस्।",
+      "यहाँबाट पठाइएका टिकटहरू लक गरिएको BYAPARSUTRA मालिक इनबक्समा सुरक्षित रूपमा पुग्छन्। तुरुन्त सहयोगका लागि माथिको इमेल वा फोन पनि प्रयोग गर्न सक्नुहुन्छ।",
     tk_alt_link: "सम्पर्क माध्यमहरू हेर्नुहोस्",
     tk_lbl_name: "ग्राहकको नाम",
     tk_ph_name: "जस्तै: सीता अधिकारी",
@@ -247,8 +253,9 @@ const SUPPORT_TRANSLATIONS = {
     tk_lbl_category: "समस्या वर्ग",
     tk_lbl_desc: "समस्याको विवरण",
     tk_ph_desc: "के भयो, कुन चरणमा समस्या देखियो र स्क्रिनमा देखिएको सन्देश लेख्नुहोस्...",
-    tk_form_note: "यो फ्रन्टएन्ड प्रमाणीकरण झलक मात्र हो — टिकट सुरक्षित वा पठाइँदैन।",
-    tk_submit: "टिकट जाँच गर्नुहोस् (Demo)",
+    tk_form_note: "तपाईंको टिकट सिधै लक गरिएको BYAPARSUTRA मालिक इनबक्समा पठाइनेछ।",
+    tk_submit: "सपोर्ट टिकट पठाउनुहोस्",
+    tk_sending: "पठाउँदै छ...",
 
     err_tk_name: "कृपया कम्तीमा २ अक्षरको नाम लेख्नुहोस्।",
     err_tk_email: "कृपया मान्य इमेल ठेगाना लेख्नुहोस्।",
@@ -256,6 +263,10 @@ const SUPPORT_TRANSLATIONS = {
     err_tk_desc: "कृपया कम्तीमा १२ अक्षरको समस्या विवरण लेख्नुहोस्।",
     tk_demo_ready:
       "टिकट विवरण स्थानीय रूपमा प्रमाणित भयो। प्रत्यक्ष सपोर्ट ब्याकएन्ड नजोडिएकाले यो टिकट सर्भरमा पठाइएको वा सुरक्षित गरिएको छैन। सहयोगका लागि माथिको Contact Support वा इमेल प्रयोग गर्नुहोस्:",
+    tk_sent_prefix:
+      "धन्यवाद! तपाईंको सपोर्ट टिकट सिधै BYAPARSUTRA मालिक इनबक्स (Owner Inbox) मा सुरक्षित रूपमा पठाइयो।",
+    tk_send_error_prefix:
+      "अहिले अनलाइन टिकट पठाउन सकिएन। कृपया माथिको Contact Support वा इमेल एप प्रयोग गर्नुहोस्:",
     tk_mailto_cta: "इमेल एपमा मस्यौदा खोल्नुहोस्",
 
     cta_kicker: "BYAPARSUTRA ERP · व्यापारसूत्र",
@@ -269,6 +280,7 @@ const SUPPORT_TRANSLATIONS = {
     footer_quick: "छिटो लिङ्कहरू",
     footer_help_topics: "सहयोग खण्डहरू",
     footer_contact: "सम्पर्क",
+    footer_owner_inbox: "मालिक इनबक्स (लक गरिएको)",
     footer_rights: "सर्वाधिकार सुरक्षित।",
     footer_tagline: "व्यापार व्यवस्थापन प्रणाली",
 
@@ -2655,16 +2667,21 @@ if (typeof document !== "undefined") {
       if (!ticketFeedback || !data) return;
       ticketFeedback.innerHTML = "";
       const p = document.createElement("p");
-      p.textContent = getSupportTranslation(currentLang, "tk_demo_ready");
-      const actionWrap = document.createElement("div");
-      actionWrap.style.marginTop = "10px";
-      const mailtoLink = document.createElement("a");
-      mailtoLink.className = "text-link";
-      mailtoLink.href = buildTicketMailtoHref(data);
-      mailtoLink.textContent = `${getSupportTranslation(currentLang, "tk_mailto_cta")} (${SUPPORT_CONFIG.email})`;
-      actionWrap.appendChild(mailtoLink);
-      ticketFeedback.appendChild(p);
-      ticketFeedback.appendChild(actionWrap);
+      if (data.delivered) {
+        p.textContent = getSupportTranslation(currentLang, "tk_sent_prefix");
+        ticketFeedback.appendChild(p);
+      } else {
+        p.textContent = getSupportTranslation(currentLang, "tk_send_error_prefix");
+        const actionWrap = document.createElement("div");
+        actionWrap.style.marginTop = "10px";
+        const mailtoLink = document.createElement("a");
+        mailtoLink.className = "text-link";
+        mailtoLink.href = buildTicketMailtoHref(data);
+        mailtoLink.textContent = `${getSupportTranslation(currentLang, "tk_mailto_cta")} (${SUPPORT_CONFIG.email})`;
+        actionWrap.appendChild(mailtoLink);
+        ticketFeedback.appendChild(p);
+        ticketFeedback.appendChild(actionWrap);
+      }
       ticketFeedback.hidden = false;
     }
 
@@ -2676,8 +2693,9 @@ if (typeof document !== "undefined") {
     }
 
     const ticketForm = document.getElementById("support-ticket-form");
+    const ticketSubmitBtn = document.getElementById("ticket-submit-btn");
     if (ticketForm) {
-      ticketForm.addEventListener("submit", (e) => {
+      ticketForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const formData = {
           name: document.getElementById("ticket-name")?.value || "",
@@ -2699,8 +2717,38 @@ if (typeof document !== "undefined") {
           return;
         }
 
-        lastSubmittedTicket = formData;
-        renderTicketFeedback(formData);
+        if (ticketSubmitBtn) {
+          ticketSubmitBtn.disabled = true;
+          ticketSubmitBtn.textContent = getSupportTranslation(currentLang, "tk_sending");
+        }
+
+        let delivered = false;
+        try {
+          if (window.ByaparsutraInbox && typeof window.ByaparsutraInbox.submitPublicInquiry === "function") {
+            await window.ByaparsutraInbox.submitPublicInquiry({
+              source: "support",
+              name: formData.name,
+              email: formData.email,
+              subject: formData.subject,
+              category: formData.category,
+              message: formData.description,
+            });
+            delivered = true;
+          }
+        } catch (err) {
+          console.error("Support ticket delivery error:", err);
+        } finally {
+          if (ticketSubmitBtn) {
+            ticketSubmitBtn.disabled = false;
+            ticketSubmitBtn.textContent = getSupportTranslation(currentLang, "tk_submit");
+          }
+        }
+
+        lastSubmittedTicket = { ...formData, delivered };
+        renderTicketFeedback(lastSubmittedTicket);
+        if (delivered) {
+          ticketForm.reset();
+        }
       });
     }
 
